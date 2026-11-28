@@ -860,11 +860,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   .vx-p,.vx-n{display:none}
   .dias{flex-wrap:nowrap}.dias button{flex:1;padding:11px 10px}.dias button small{display:none}
 }
+
+.dep-dia{margin-top:64px;font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-.02em;color:#fff}
+.dep-dia small{font-size:13px;color:rgba(255,255,255,.55);margin-left:8px}
+.dep-dia + .depg{margin-top:28px}
+#dep1Box[hidden]{display:none}
+.vp-ecra video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+.vp-ecra video[hidden],.vp-ecra iframe[hidden]{display:none}
 </style>
 </head>
 <body><!--email_off-->
 <header class="nav" id="nav"><div class="in">
-  <nav><a href="#sameday">Sameday</a><a href="#integra">Na íntegra</a><a href="#fotos">Fotografias</a></nav>
+  <nav><a href="#sameday">Sameday</a><a href="#integra">Na íntegra</a><a href="#depoimentos">Depoimentos</a><a href="#fotos">Fotografias</a></nav>
   <a class="marca" href="https://creativesete.com/"><img src="/assets/logo_dark.png" alt="CreativeSete"></a>
   <nav class="dir"><a href="https://drive.google.com/drive/folders/1XmfFtrIGxNqYIeOOqASKNdPMgj7vYxxe" target="_blank" rel="noopener">Pasta na Drive</a><a href="#contacto">Falar connosco</a></nav>
   <a class="pill falar" href="#sameday">Entregas</a>
@@ -921,24 +928,28 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   </div>
 </section>
 
-<section class="sec escuro" id="depoimentos" hidden style="display:none">
+<section class="sec escuro" id="depoimentos">
   <div class="wrap">
     <div class="fotos-cab">
       <div class="num rv"><b>03</b><span>[ Depoimentos ]</span></div>
       <div>
         <h2 class="tit lin" data-lin="Quem esteve lá,|na primeira pessoa"></h2>
-        <p class="sub rv" style="--d:.2s">Seis alunos do Accelerator falaram connosco no primeiro dia: o que o programa mudou no negócio de cada um e porque vale a pena vir ao Master and Scale. Cada depoimento tem as duas partes em ficheiros separados, prontos a usar.</p>
+        <p class="sub rv" style="--d:.2s">Os depoimentos gravados no evento, já editados e com cor. Cada um abre aqui na página, e o botão ao lado descarrega o original em 4K.</p>
       </div>
     </div>
+    <h3 class="dep-dia rv">Dia 2 · 28 de novembro <small>11</small></h3>
+    <div class="depg" id="dep2"></div>
+    <div class="dep-pasta rv"><a class="pill claro" id="depPasta" href="#" target="_blank" rel="noopener">Abrir a pasta do dia 2</a></div>
+    <div id="dep1Box" hidden><h3 class="dep-dia rv">Dia 1 · 27 de novembro</h3>
     <div class="depg" id="dep"></div>
-    <div class="dep-pasta rv" id="depPastaBox"><a class="pill claro" id="depPasta" href="#" target="_blank" rel="noopener">Abrir a pasta dos depoimentos</a></div>
+    <div class="dep-pasta rv"><a class="pill claro" id="depPasta1" href="#" target="_blank" rel="noopener">Abrir a pasta do dia 1</a></div></div>
   </div>
 </section>
 
 <section class="sec cinza" id="fotos">
   <div class="wrap">
     <div class="fotos-cab">
-      <div class="num rv"><b>03</b><span>[ As fotografias ]</span></div>
+      <div class="num rv"><b>04</b><span>[ As fotografias ]</span></div>
       <div>
         <h2 class="tit lin" data-lin="O evento|em fotografia"></h2>
         <p class="sub rv" style="--d:.2s">Todas as fotografias editadas ficam numa galeria própria, para ver e descarregar em alta resolução, uma a uma ou todas de uma vez.</p>
@@ -962,7 +973,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
         <p class="sub rv">Durante o evento estamos na sala. Fora dele, respondemos por WhatsApp ou email.</p>
         <div class="rv" style="--d:.2s;display:flex;gap:10px;flex-wrap:wrap"><a class="pill" id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="pill linha" href="mailto:contact@creativesete.com?subject=Evento%20Lagoas%20Park%20%C2%B7%20entregas">Email</a></div>
       </div>
-      <div class="col rv"><h5>Nesta página</h5><a href="https://drive.google.com/drive/folders/1XmfFtrIGxNqYIeOOqASKNdPMgj7vYxxe" target="_blank" rel="noopener">A pasta das entregas</a><a href="#sameday">Sameday</a><a href="#integra">Na íntegra</a><a href="#fotos">Fotografias</a></div>
+      <div class="col rv"><h5>Nesta página</h5><a href="https://drive.google.com/drive/folders/1XmfFtrIGxNqYIeOOqASKNdPMgj7vYxxe" target="_blank" rel="noopener">A pasta das entregas</a><a href="#sameday">Sameday</a><a href="#integra">Na íntegra</a><a href="#depoimentos">Depoimentos</a><a href="#fotos">Fotografias</a></div>
       <div class="col rv" style="--d:.1s"><h5>Contacto</h5><a href="mailto:contact@creativesete.com">contact@creativesete.com</a><a id="wa2" href="#" target="_blank" rel="noopener">+351 963 899 070</a><p>Lisboa</p></div>
     </div>
     <p class="marcao" id="marcao"><span class="l"><span>Creative<em>Sete</em></span></span></p>
@@ -970,7 +981,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   </div>
 </footer>
 </main>
-<div class="vp" id="vp" hidden><button type="button" class="vx-x" id="vpX" aria-label="Fechar">×</button><div class="vp-in"><div class="vp-ecra"><iframe id="vpF" title="Depoimento" allow="autoplay; fullscreen" allowfullscreen></iframe></div><p class="vp-c" id="vpC"></p></div></div>
+<div class="vp" id="vp" hidden><button type="button" class="vx-x" id="vpX" aria-label="Fechar">×</button><div class="vp-in"><div class="vp-ecra"><video id="vpV" controls playsinline preload="none" hidden></video><iframe id="vpF" title="Depoimento" allow="autoplay; fullscreen" allowfullscreen></iframe></div><p class="vp-c" id="vpC"></p></div></div>
 <div class="vx" id="vx" hidden><button type="button" class="vx-x" id="vxX" aria-label="Fechar">×</button><button type="button" class="vx-p" id="vxP" aria-label="Anterior">‹</button><img id="vxImg" alt=""><button type="button" class="vx-n" id="vxN" aria-label="Seguinte">›</button><p class="vx-c" id="vxC"></p></div>
 
 <script>
@@ -996,6 +1007,7 @@ const FOTOS = {
 };
 /* Depoimentos: um cartão por pessoa, duas partes; id = ficheiro da Drive (pasta pública por link), dur = duração, mb = peso. */
 const DEPO = {
+  dia1: false, /* fica oculto até a reexportação do dia 1 estar na Drive */
   pasta: 'https://drive.google.com/drive/folders/1tIFqIpbMVZQxvHT09BupVOFANE_WJRlY',
   pessoas: [
     { nome: 'Diogo', poster: 'media/dp-diogo.jpg', partes: [{ titulo: 'Accelerator', dur: '4:35', mb: 'MOV · 1080p · 494 MB', id: '1Gw5mQsfoXc7cu-8rHQDdotQZlwwFFAwS' }, { titulo: 'Evento', dur: '2:59', mb: 'MOV · 1080p · 320 MB', id: '14rk98dBzTVhSGmPawAZGfyxEtcMoc7cx' }] },
@@ -1004,6 +1016,23 @@ const DEPO = {
     { nome: 'Carla', poster: 'media/dp-carla.jpg', partes: [{ titulo: 'Accelerator', dur: '6:55', mb: 'MOV · 1080p · 744 MB', id: '1WHmEqVZbteD9-wGmP57ycWWdLX5Jh3yZ' }, { titulo: 'Evento', dur: '3:21', mb: 'MOV · 1080p · 360 MB', id: '1K6AZvjVwnUygyu2Z7MmydG5jy98gYatd' }] },
     { nome: 'Karen', poster: 'media/dp-karen.jpg', partes: [{ titulo: 'Accelerator', dur: '4:22', mb: 'MOV · 1080p · 470 MB', id: '1DAE2UU51Q3gwSp_geQcR-HSU6m4UE7nl' }, { titulo: 'Evento', dur: '1:10', mb: 'MOV · 1080p · 126 MB', id: '1JETO1yyYVz4MtxFL53vIVhrTZhSMHaIB' }] },
     { nome: 'Ana Rita', poster: 'media/dp-ana-rita.jpg', partes: [{ titulo: 'Accelerator', dur: '4:55', mb: 'MOV · 1080p · 529 MB', id: '1WAa4N0wWrCQ4UOZzLVAYHV12G3-fWfs4' }, { titulo: 'Evento', dur: '2:56', mb: 'MOV · 1080p · 316 MB', id: '1BQppsEp6Tkz4079VJBVoZyzI29D5yjwB' }] },
+  ],
+};
+/* Depoimentos do dia 2: um ficheiro por depoimento; video = versão leve na página, id = original na Drive. */
+const DEPO2 = {
+  pasta: 'https://drive.google.com/drive/folders/15hPTc7okdM4Fpw13QM7SQP5sXMYKJVbn',
+  itens: [
+    { nome: 'Depoimento 01', video: 'media/dep2-01-f91d17.mp4', poster: 'media/dep2-01-p-f91d17.jpg', dur: '1:51', mb: 'MOV · 4K · 200 MB', id: '13j9qvDuZoHgMRYjm5be8s9gBiVzgRZEa' },
+    { nome: 'Depoimento 02', video: 'media/dep2-02-b2fe32.mp4', poster: 'media/dep2-02-p-b2fe32.jpg', dur: '1:20', mb: 'MOV · 4K · 144 MB', id: '1rGVCDvMq_3Kyglit533vOoDmfYNehQoj' },
+    { nome: 'Depoimento 03', video: 'media/dep2-03-fe19ae.mp4', poster: 'media/dep2-03-p-fe19ae.jpg', dur: '0:18', mb: 'MOV · 4K · 33 MB', id: '18HU-cfrGpFRqP8hA6m2zkv1swpM6hU5T' },
+    { nome: 'Depoimento 04', video: 'media/dep2-04-1b8057.mp4', poster: 'media/dep2-04-p-1b8057.jpg', dur: '1:26', mb: 'MOV · 4K · 155 MB', id: '12OSHw4m-QoMPjlXCcTOVSh9W4NXCmfOh' },
+    { nome: 'Depoimento 05', video: 'media/dep2-05-382394.mp4', poster: 'media/dep2-05-p-382394.jpg', dur: '1:39', mb: 'MOV · 4K · 178 MB', id: '1O2naUH0BQPvk1Mw00KsMqTaGqTjFFprD' },
+    { nome: 'Depoimento 06', video: 'media/dep2-06-dfc087.mp4', poster: 'media/dep2-06-p-dfc087.jpg', dur: '1:07', mb: 'MOV · 4K · 120 MB', id: '1QMRixd-vASAYvKh0xzZ7eDEBPklCaUpi' },
+    { nome: 'Depoimento 07', video: 'media/dep2-07-143349.mp4', poster: 'media/dep2-07-p-143349.jpg', dur: '1:21', mb: 'MOV · 4K · 145 MB', id: '1VBJe-8HglxnhK5Jc9r8J-sq9hHc4eq7D' },
+    { nome: 'Depoimento 08', video: 'media/dep2-08-896868.mp4', poster: 'media/dep2-08-p-896868.jpg', dur: '0:16', mb: 'MOV · 4K · 28 MB', id: '1SexVUC9qGooLYto7HJvkaiT5ii-sqFTp' },
+    { nome: 'Depoimento 09', video: 'media/dep2-09-8a9a5b.mp4', poster: 'media/dep2-09-p-8a9a5b.jpg', dur: '1:17', mb: 'MOV · 4K · 139 MB', id: '1tQQKJnmN7VTUbtWPr8_9kxE3PU1e95AJ' },
+    { nome: 'Depoimento 10', video: 'media/dep2-10-9220e9.mp4', poster: 'media/dep2-10-p-9220e9.jpg', dur: '0:38', mb: 'MOV · 4K · 68 MB', id: '14B19scCkdiO7burrnjJ0BcUXcQakYGgj' },
+    { nome: 'Depoimento 11', video: 'media/dep2-11-609195.mp4', poster: 'media/dep2-11-p-609195.jpg', dur: '0:40', mb: 'MOV · 4K · 71 MB', id: '1vtDtouF7nV_24cs_TQmJwg_AN_JtBqgf' }
   ],
 };
 /* ================================================================ */
@@ -1081,25 +1110,40 @@ mostraDia(1);
 /* Depoimentos */
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 const dlDrive = id => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
-$('#dep').innerHTML = DEPO.pessoas.map((p, i) => `
+$('#dep').innerHTML = DEPO.dia1 ? DEPO.pessoas.map((p, i) => `
   <article class="depc rv" style="--d:${(i % 3) * .1}s">
     <button type="button" class="ecra" data-p="${i}" data-k="0" aria-label="Ver o depoimento de ${esc(p.nome)}"><img src="${esc(p.poster)}" alt="" loading="lazy"><span class="play">${PLAY}</span></button>
     <h3>${esc(p.nome)}</h3>
     <div class="partes">${p.partes.map((q, k) => `
       <div class="parte"><button type="button" data-p="${i}" data-k="${k}"><span class="pl">${PLAY}</span><span><b>${esc(q.titulo)}</b><small>${esc(q.dur)}</small></span></button><a href="${q.id ? dlDrive(q.id) : (DEPO.pasta || '#')}" target="_blank" rel="noopener" aria-label="Descarregar ${esc(p.nome)}, ${esc(q.titulo)}" title="Descarregar · ${esc(q.mb)}">${SETA}</a></div>`).join('')}
     </div>
+  </article>`).join('') : '';
+$('#dep2').innerHTML = DEPO2.itens.map((q, i) => `
+  <article class="depc rv" style="--d:${(i % 3) * .1}s">
+    <button type="button" class="ecra" data-v="${i}" aria-label="Ver o ${esc(q.nome)}"><img src="${esc(q.poster)}" alt="" loading="lazy"><span class="play">${PLAY}</span></button>
+    <div class="partes"><div class="parte"><button type="button" data-v="${i}"><span class="pl">${PLAY}</span><span><b>${esc(q.nome)}</b><small>${esc(q.dur)} · 4K</small></span></button><a href="${dlDrive(q.id)}" target="_blank" rel="noopener" aria-label="Descarregar o ${esc(q.nome)}" title="Descarregar o original · ${esc(q.mb)}">${SETA}</a></div></div>
   </article>`).join('');
-if (DEPO.pasta) $('#depPasta').href = DEPO.pasta; else $('#depPastaBox').hidden = true;
+$('#dep1Box').hidden = !DEPO.dia1;
+$('#depPasta').href = DEPO2.pasta;
+if (DEPO.dia1 && DEPO.pasta) $('#depPasta1').href = DEPO.pasta;
 const vp = $('#vp');
 function vpAbre(i, k){
   const p = DEPO.pessoas[i], q = p.partes[k]; if (!q) return;
   if (!q.id) { if (DEPO.pasta) open(DEPO.pasta, '_blank', 'noopener'); return; }
+  $('#vpV').hidden = true; $('#vpF').hidden = false;
   $('#vpF').src = `https://drive.google.com/file/d/${q.id}/preview`;
   $('#vpC').textContent = `${p.nome} · ${q.titulo} · ${q.dur}`;
   vp.hidden = false; document.body.style.overflow = 'hidden';
 }
-const vpFecha = () => { vp.hidden = true; document.body.style.overflow = ''; $('#vpF').removeAttribute('src'); };
+function vpVideo(i){
+  const q = DEPO2.itens[i]; if (!q) return;
+  const v = $('#vpV'); $('#vpF').hidden = true; v.hidden = false; v.poster = q.poster; v.src = q.video;
+  $('#vpC').textContent = `${q.nome} · ${q.dur}`;
+  vp.hidden = false; document.body.style.overflow = 'hidden'; v.play().catch(() => {});
+}
+const vpFecha = () => { vp.hidden = true; document.body.style.overflow = ''; $('#vpF').removeAttribute('src'); const v = $('#vpV'); v.pause(); v.removeAttribute('src'); v.load(); };
 $$('#dep button[data-p]').forEach(b => b.onclick = () => vpAbre(+b.dataset.p, +b.dataset.k));
+$$('#dep2 button[data-v]').forEach(b => b.onclick = () => vpVideo(+b.dataset.v));
 $('#vpX').onclick = vpFecha;
 vp.addEventListener('click', e => { if (e.target === vp || e.target.classList.contains('vp-in')) vpFecha(); });
 addEventListener('keydown', e => { if (!vp.hidden && e.key === 'Escape') vpFecha(); });

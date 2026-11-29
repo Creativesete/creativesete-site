@@ -1007,15 +1007,15 @@ const FOTOS = {
 };
 /* Depoimentos: um cartão por pessoa, duas partes; id = ficheiro da Drive (pasta pública por link), dur = duração, mb = peso. */
 const DEPO = {
-  dia1: false, /* fica oculto até a reexportação do dia 1 estar na Drive */
+  dia1: true, /* reexportado em 4K a 28 nov; video = versão leve na página, id = original na Drive */
   pasta: 'https://drive.google.com/drive/folders/1tIFqIpbMVZQxvHT09BupVOFANE_WJRlY',
   pessoas: [
-    { nome: 'Diogo', poster: 'media/dp-diogo.jpg', partes: [{ titulo: 'Accelerator', dur: '4:35', mb: 'MOV · 1080p · 494 MB', id: '1Gw5mQsfoXc7cu-8rHQDdotQZlwwFFAwS' }, { titulo: 'Evento', dur: '2:59', mb: 'MOV · 1080p · 320 MB', id: '14rk98dBzTVhSGmPawAZGfyxEtcMoc7cx' }] },
-    { nome: 'Marina', poster: 'media/dp-marina.jpg', partes: [{ titulo: 'Accelerator', dur: '3:58', mb: 'MOV · 1080p · 428 MB', id: '1a1o7WdFoqPLrd-yoes58PHKhoDoPECxX' }, { titulo: 'Evento', dur: '1:06', mb: 'MOV · 1080p · 119 MB', id: '1ytTE4L2PEZ2NaIF6G4ZXppxGuaN5dv5P' }] },
-    { nome: 'Maria', poster: 'media/dp-maria.jpg', partes: [{ titulo: 'Accelerator', dur: '5:19', mb: 'MOV · 1080p · 572 MB', id: '1e3-6hzpziIX0ODlY4s6eXuYICzx8dlI8' }, { titulo: 'Evento', dur: '0:38', mb: 'MOV · 1080p · 68 MB', id: '1etJu5dwvfI2D2Hso8B9wjcNTbVf2MbCM' }] },
-    { nome: 'Carla', poster: 'media/dp-carla.jpg', partes: [{ titulo: 'Accelerator', dur: '6:55', mb: 'MOV · 1080p · 744 MB', id: '1WHmEqVZbteD9-wGmP57ycWWdLX5Jh3yZ' }, { titulo: 'Evento', dur: '3:21', mb: 'MOV · 1080p · 360 MB', id: '1K6AZvjVwnUygyu2Z7MmydG5jy98gYatd' }] },
-    { nome: 'Karen', poster: 'media/dp-karen.jpg', partes: [{ titulo: 'Accelerator', dur: '4:22', mb: 'MOV · 1080p · 470 MB', id: '1DAE2UU51Q3gwSp_geQcR-HSU6m4UE7nl' }, { titulo: 'Evento', dur: '1:10', mb: 'MOV · 1080p · 126 MB', id: '1JETO1yyYVz4MtxFL53vIVhrTZhSMHaIB' }] },
-    { nome: 'Ana Rita', poster: 'media/dp-ana-rita.jpg', partes: [{ titulo: 'Accelerator', dur: '4:55', mb: 'MOV · 1080p · 529 MB', id: '1WAa4N0wWrCQ4UOZzLVAYHV12G3-fWfs4' }, { titulo: 'Evento', dur: '2:56', mb: 'MOV · 1080p · 316 MB', id: '1BQppsEp6Tkz4079VJBVoZyzI29D5yjwB' }] },
+    { nome: 'Diogo', poster: 'media/dp-diogo.jpg', partes: [{ titulo: 'Accelerator', dur: '4:35', mb: 'MOV · 4K · 494 MB', id: '1WIRWmUD_6p4ieKdX3rBewUV_39s3-Tgm', video: 'media/dep1-01-d76d5c.mp4', poster: 'media/dep1-01-p-d76d5c.jpg' }, { titulo: 'Evento', dur: '2:59', mb: 'MOV · 4K · 320 MB', id: '1N3imxrfdj_dASU2CvzPJX8WKbzXrEDJC', video: 'media/dep1-02-7b129e.mp4', poster: 'media/dep1-02-p-7b129e.jpg' }] },
+    { nome: 'Marina', poster: 'media/dp-marina.jpg', partes: [{ titulo: 'Accelerator', dur: '3:58', mb: 'MOV · 4K · 427 MB', id: '1ukoU7oqyjTCRdnMQi9e_CcO1tPUlRPec', video: 'media/dep1-03-c4ebec.mp4', poster: 'media/dep1-03-p-c4ebec.jpg' }, { titulo: 'Evento', dur: '1:06', mb: 'MOV · 4K · 119 MB', id: '1M4yUwMVEtUaqFnHq8I1mLeBuw2oD39XR', video: 'media/dep1-04-12e8b1.mp4', poster: 'media/dep1-04-p-12e8b1.jpg' }] },
+    { nome: 'Maria', poster: 'media/dp-maria.jpg', partes: [{ titulo: 'Accelerator', dur: '5:19', mb: 'MOV · 4K · 572 MB', id: '1uRfeWb4TDYHoO3gqK9NfCfzKQcPAJSST', video: 'media/dep1-05-21eb32.mp4', poster: 'media/dep1-05-p-21eb32.jpg' }, { titulo: 'Evento', dur: '0:38', mb: 'MOV · 4K · 68 MB', id: '1PP3a-6DYlXl7qZ3dKpQuXW3wwv3A12U7', video: 'media/dep1-06-58e7b8.mp4', poster: 'media/dep1-06-p-58e7b8.jpg' }] },
+    { nome: 'Carla', poster: 'media/dp-carla.jpg', partes: [{ titulo: 'Accelerator', dur: '6:55', mb: 'MOV · 4K · 744 MB', id: '1xc3V4K1MffqLGZpWvuKnGhO7V8ZvV4zm', video: 'media/dep1-07-24d1fe.mp4', poster: 'media/dep1-07-p-24d1fe.jpg' }, { titulo: 'Evento', dur: '3:21', mb: 'MOV · 4K · 360 MB', id: '17ZoZcWjkud-jRnn2ZFL7EZYwoOg6eCnO', video: 'media/dep1-08-c97545.mp4', poster: 'media/dep1-08-p-c97545.jpg' }] },
+    { nome: 'Karen', poster: 'media/dp-karen.jpg', partes: [{ titulo: 'Accelerator', dur: '4:22', mb: 'MOV · 4K · 469 MB', id: '1LHhmfeXfdvOu7AalgYA02SnpdlYhFgSO', video: 'media/dep1-09-14afbe.mp4', poster: 'media/dep1-09-p-14afbe.jpg' }, { titulo: 'Evento', dur: '1:10', mb: 'MOV · 4K · 126 MB', id: '1hJalOZ0WY-4qJBsoJeciExr8CNo_YBS3', video: 'media/dep1-10-0b8fd5.mp4', poster: 'media/dep1-10-p-0b8fd5.jpg' }] },
+    { nome: 'Ana Rita', poster: 'media/dp-ana-rita.jpg', partes: [{ titulo: 'Accelerator', dur: '4:55', mb: 'MOV · 4K · 528 MB', id: '17vciZ5lwV0QVWb2itrVcIEVGY-ws-AAP', video: 'media/dep1-11-61377b.mp4', poster: 'media/dep1-11-p-61377b.jpg' }] },
   ],
 };
 /* Depoimentos do dia 2: um ficheiro por depoimento; video = versão leve na página, id = original na Drive. */
@@ -1115,7 +1115,7 @@ $('#dep').innerHTML = DEPO.dia1 ? DEPO.pessoas.map((p, i) => `
     <button type="button" class="ecra" data-p="${i}" data-k="0" aria-label="Ver o depoimento de ${esc(p.nome)}"><img src="${esc(p.poster)}" alt="" loading="lazy"><span class="play">${PLAY}</span></button>
     <h3>${esc(p.nome)}</h3>
     <div class="partes">${p.partes.map((q, k) => `
-      <div class="parte"><button type="button" data-p="${i}" data-k="${k}"><span class="pl">${PLAY}</span><span><b>${esc(q.titulo)}</b><small>${esc(q.dur)}</small></span></button><a href="${q.id ? dlDrive(q.id) : (DEPO.pasta || '#')}" target="_blank" rel="noopener" aria-label="Descarregar ${esc(p.nome)}, ${esc(q.titulo)}" title="Descarregar · ${esc(q.mb)}">${SETA}</a></div>`).join('')}
+      <div class="parte"><button type="button" data-p="${i}" data-k="${k}"><span class="pl">${PLAY}</span><span><b>${esc(q.titulo)}</b><small>${esc(q.dur)} · 4K</small></span></button><a href="${q.id ? dlDrive(q.id) : (DEPO.pasta || '#')}" target="_blank" rel="noopener" aria-label="Descarregar ${esc(p.nome)}, ${esc(q.titulo)}" title="Descarregar · ${esc(q.mb)}">${SETA}</a></div>`).join('')}
     </div>
   </article>`).join('') : '';
 $('#dep2').innerHTML = DEPO2.itens.map((q, i) => `
@@ -1129,6 +1129,7 @@ if (DEPO.dia1 && DEPO.pasta) $('#depPasta1').href = DEPO.pasta;
 const vp = $('#vp');
 function vpAbre(i, k){
   const p = DEPO.pessoas[i], q = p.partes[k]; if (!q) return;
+  if (q.video) { const v = $('#vpV'); $('#vpF').hidden = true; v.hidden = false; v.poster = q.poster || p.poster; v.src = q.video; $('#vpC').textContent = `${p.nome} · ${q.titulo} · ${q.dur}`; vp.hidden = false; document.body.style.overflow = 'hidden'; v.play().catch(() => {}); return; }
   if (!q.id) { if (DEPO.pasta) open(DEPO.pasta, '_blank', 'noopener'); return; }
   $('#vpV').hidden = true; $('#vpF').hidden = false;
   $('#vpF').src = `https://drive.google.com/file/d/${q.id}/preview`;

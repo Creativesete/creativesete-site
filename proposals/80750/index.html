@@ -937,7 +937,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
         <p class="sub rv" style="--d:.2s">Os depoimentos gravados no evento, já editados e com cor. Cada um abre aqui na página, e o botão ao lado descarrega o original em 4K.</p>
       </div>
     </div>
-    <h3 class="dep-dia rv">Dia 2 · 28 de novembro <small>11</small></h3>
+    <div id="dep3Box" hidden><h3 class="dep-dia rv">Dia 3 · 29 de novembro <small id="dep3N"></small></h3>
+    <div class="depg" id="dep3"></div>
+    <div class="dep-pasta rv"><a class="pill claro" id="depPasta3" href="#" target="_blank" rel="noopener">Abrir a pasta do dia 3</a></div></div>
+    <h3 class="dep-dia rv">Dia 2 · 28 de novembro <small id="dep2N"></small></h3>
     <div class="depg" id="dep2"></div>
     <div class="dep-pasta rv"><a class="pill claro" id="depPasta" href="#" target="_blank" rel="noopener">Abrir a pasta do dia 2</a></div>
     <div id="dep1Box" hidden><h3 class="dep-dia rv">Dia 1 · 27 de novembro</h3>
@@ -1023,18 +1026,31 @@ const DEPO = {
 /* Depoimentos do dia 2: um ficheiro por depoimento; video = versão leve na página, id = original na Drive. */
 const DEPO2 = {
   pasta: 'https://drive.google.com/drive/folders/15hPTc7okdM4Fpw13QM7SQP5sXMYKJVbn',
+  pessoas: [
+    { nome: 'Catarina', poster: 'media/dep2-catarina-accelerator-p-6dcce3.jpg', partes: [{ titulo: 'Accelerator', dur: '3:38', mb: 'MOV · 4K · 470 MB', id: '1ELbDn7Np1TyOtn9hBNM4a3yPwtZ_vyQo', video: 'media/dep2-catarina-accelerator-e311c9.mp4', poster: 'media/dep2-catarina-accelerator-p-6dcce3.jpg' }, { titulo: 'Evento', dur: '2:41', mb: 'MOV · 4K · 347 MB', id: '1okzDMcjFhc-B4bhos_9mQdPAcBYvUtMW', video: 'media/dep2-catarina-evento-98eb33.mp4', poster: 'media/dep2-catarina-evento-p-f25aac.jpg' }] },
+    { nome: 'Gaspar', poster: 'media/dep2-gaspar-accelerator-p-7ea2fd.jpg', partes: [{ titulo: 'Accelerator', dur: '3:05', mb: 'MOV · 4K · 398 MB', id: '1CpTo4yYQnJ-GY3ZMEPf8fvI-IxvbxNkg', video: 'media/dep2-gaspar-accelerator-27b798.mp4', poster: 'media/dep2-gaspar-accelerator-p-7ea2fd.jpg' }, { titulo: 'Evento', dur: '2:50', mb: 'MOV · 4K · 367 MB', id: '14S3x1fllI-w3n_oWjV8YI5GYoJuAy8TB', video: 'media/dep2-gaspar-evento-6663c9.mp4', poster: 'media/dep2-gaspar-evento-p-f37a99.jpg' }] },
+    { nome: 'Sara', poster: 'media/dep2-sara-accelerator-p-ac86dd.jpg', partes: [{ titulo: 'Accelerator', dur: '3:04', mb: 'MOV · 4K · 396 MB', id: '1yAMhfY2Q3yS7p4iB4agok-MOjGc0w5Z3', video: 'media/dep2-sara-accelerator-e7d0fd.mp4', poster: 'media/dep2-sara-accelerator-p-ac86dd.jpg' }, { titulo: 'Evento', dur: '2:27', mb: 'MOV · 4K · 315 MB', id: '1rPuOdxgXCniOjF9IOicPnQc70Ta4zrDf', video: 'media/dep2-sara-evento-5c4a62.mp4', poster: 'media/dep2-sara-evento-p-e2189b.jpg' }] },
+    { nome: 'Tiago', poster: 'media/dep2-tiago-accelerator-p-83e53a.jpg', partes: [{ titulo: 'Accelerator', dur: '1:25', mb: 'MOV · 4K · 182 MB', id: '1A0PkLTRpulJwFKxhp-iUw3NsI8poZ_Wk', video: 'media/dep2-tiago-accelerator-3457d0.mp4', poster: 'media/dep2-tiago-accelerator-p-83e53a.jpg' }, { titulo: 'Evento', dur: '0:34', mb: 'MOV · 4K · 72 MB', id: '19nFffu4In8Y66VmmPXJwPlSxIlwUq-eR', video: 'media/dep2-tiago-evento-088d0c.mp4', poster: 'media/dep2-tiago-evento-p-e9258c.jpg' }] },
+  ],
   itens: [
-    { nome: 'Depoimento 01', video: 'media/dep2-01-f91d17.mp4', poster: 'media/dep2-01-p-f91d17.jpg', dur: '1:51', mb: 'MOV · 4K · 200 MB', id: '13j9qvDuZoHgMRYjm5be8s9gBiVzgRZEa' },
-    { nome: 'Depoimento 02', video: 'media/dep2-02-b2fe32.mp4', poster: 'media/dep2-02-p-b2fe32.jpg', dur: '1:20', mb: 'MOV · 4K · 144 MB', id: '1rGVCDvMq_3Kyglit533vOoDmfYNehQoj' },
-    { nome: 'Depoimento 03', video: 'media/dep2-03-fe19ae.mp4', poster: 'media/dep2-03-p-fe19ae.jpg', dur: '0:18', mb: 'MOV · 4K · 33 MB', id: '18HU-cfrGpFRqP8hA6m2zkv1swpM6hU5T' },
-    { nome: 'Depoimento 04', video: 'media/dep2-04-1b8057.mp4', poster: 'media/dep2-04-p-1b8057.jpg', dur: '1:26', mb: 'MOV · 4K · 155 MB', id: '12OSHw4m-QoMPjlXCcTOVSh9W4NXCmfOh' },
-    { nome: 'Depoimento 05', video: 'media/dep2-05-382394.mp4', poster: 'media/dep2-05-p-382394.jpg', dur: '1:39', mb: 'MOV · 4K · 178 MB', id: '1O2naUH0BQPvk1Mw00KsMqTaGqTjFFprD' },
-    { nome: 'Depoimento 06', video: 'media/dep2-06-dfc087.mp4', poster: 'media/dep2-06-p-dfc087.jpg', dur: '1:07', mb: 'MOV · 4K · 120 MB', id: '1QMRixd-vASAYvKh0xzZ7eDEBPklCaUpi' },
-    { nome: 'Depoimento 07', video: 'media/dep2-07-143349.mp4', poster: 'media/dep2-07-p-143349.jpg', dur: '1:21', mb: 'MOV · 4K · 145 MB', id: '1VBJe-8HglxnhK5Jc9r8J-sq9hHc4eq7D' },
-    { nome: 'Depoimento 08', video: 'media/dep2-08-896868.mp4', poster: 'media/dep2-08-p-896868.jpg', dur: '0:16', mb: 'MOV · 4K · 28 MB', id: '1SexVUC9qGooLYto7HJvkaiT5ii-sqFTp' },
-    { nome: 'Depoimento 09', video: 'media/dep2-09-8a9a5b.mp4', poster: 'media/dep2-09-p-8a9a5b.jpg', dur: '1:17', mb: 'MOV · 4K · 139 MB', id: '1tQQKJnmN7VTUbtWPr8_9kxE3PU1e95AJ' },
-    { nome: 'Depoimento 10', video: 'media/dep2-10-9220e9.mp4', poster: 'media/dep2-10-p-9220e9.jpg', dur: '0:38', mb: 'MOV · 4K · 68 MB', id: '14B19scCkdiO7burrnjJ0BcUXcQakYGgj' },
-    { nome: 'Depoimento 11', video: 'media/dep2-11-609195.mp4', poster: 'media/dep2-11-p-609195.jpg', dur: '0:40', mb: 'MOV · 4K · 71 MB', id: '1vtDtouF7nV_24cs_TQmJwg_AN_JtBqgf' }
+    { nome: 'Depoimento 01', video: 'media/dep2-01-7f131e.mp4', poster: 'media/dep2-01-p-0933b5.jpg', dur: '1:51', mb: 'MOV · 4K · 200 MB', id: '13j9qvDuZoHgMRYjm5be8s9gBiVzgRZEa' },
+    { nome: 'Depoimento 02', video: 'media/dep2-02-6ae74c.mp4', poster: 'media/dep2-02-p-d76828.jpg', dur: '1:20', mb: 'MOV · 4K · 144 MB', id: '1rGVCDvMq_3Kyglit533vOoDmfYNehQoj' },
+    { nome: 'Depoimento 03', video: 'media/dep2-03-9fbe7b.mp4', poster: 'media/dep2-03-p-871480.jpg', dur: '0:18', mb: 'MOV · 4K · 33 MB', id: '18HU-cfrGpFRqP8hA6m2zkv1swpM6hU5T' },
+    { nome: 'Depoimento 04', video: 'media/dep2-04-d15f0c.mp4', poster: 'media/dep2-04-p-f706b2.jpg', dur: '1:26', mb: 'MOV · 4K · 155 MB', id: '12OSHw4m-QoMPjlXCcTOVSh9W4NXCmfOh' },
+    { nome: 'Depoimento 05', video: 'media/dep2-05-d65a3d.mp4', poster: 'media/dep2-05-p-ff7270.jpg', dur: '1:39', mb: 'MOV · 4K · 178 MB', id: '1O2naUH0BQPvk1Mw00KsMqTaGqTjFFprD' },
+    { nome: 'Depoimento 06', video: 'media/dep2-06-ab52c0.mp4', poster: 'media/dep2-06-p-1a4da6.jpg', dur: '1:07', mb: 'MOV · 4K · 120 MB', id: '1QMRixd-vASAYvKh0xzZ7eDEBPklCaUpi' },
+    { nome: 'Depoimento 07', video: 'media/dep2-07-7316bd.mp4', poster: 'media/dep2-07-p-ac584c.jpg', dur: '1:21', mb: 'MOV · 4K · 145 MB', id: '1VBJe-8HglxnhK5Jc9r8J-sq9hHc4eq7D' },
+  ],
+};
+const DEPO3 = {
+  pasta: 'https://drive.google.com/drive/folders/1h-VqzD7iGNULUxwxJNE-Uq7TyyykBasi',
+  pessoas: [
+    { nome: 'Andreia', poster: 'media/dep3-andreia-accelerator-p-7f152a.jpg', partes: [{ titulo: 'Accelerator', dur: '3:21', mb: 'MOV · 4K · 434 MB', id: '1RAlwHAp7RDA8YfASAvFFbYDzHLCaFLjs', video: 'media/dep3-andreia-accelerator-087ae1.mp4', poster: 'media/dep3-andreia-accelerator-p-7f152a.jpg' }, { titulo: 'Evento', dur: '0:57', mb: 'MOV · 4K · 122 MB', id: '17qWw8JXfN6RzURcnbenMT_6X7O_TrGWn', video: 'media/dep3-andreia-evento-e1b94d.mp4', poster: 'media/dep3-andreia-evento-p-a1c8f2.jpg' }] },
+    { nome: 'Carlos', poster: 'media/dep3-carlos-accelerator-p-a586fa.jpg', partes: [{ titulo: 'Accelerator', dur: '5:34', mb: 'MOV · 4K · 720 MB', id: '1t-bRPq0VVWjvrbBWaY_hAFKwfaXeyko5', video: 'media/dep3-carlos-accelerator-83f17a.mp4', poster: 'media/dep3-carlos-accelerator-p-a586fa.jpg' }, { titulo: 'Evento', dur: '3:22', mb: 'MOV · 4K · 436 MB', id: '1XJhNTCnlmy5XFrrHht0XPmOcJHZ_ciSX', video: 'media/dep3-carlos-evento-a4bada.mp4', poster: 'media/dep3-carlos-evento-p-492a71.jpg' }] },
+    { nome: 'Lorena', poster: 'media/dep3-lorena-accelerator-p-438221.jpg', partes: [{ titulo: 'Accelerator', dur: '6:18', mb: 'MOV · 4K · 815 MB', id: '1NFkNOLU4a5LJBprfu4Z19APV2YNfv0cb', video: 'media/dep3-lorena-accelerator-c45aec.mp4', poster: 'media/dep3-lorena-accelerator-p-438221.jpg' }, { titulo: 'Evento', dur: '1:22', mb: 'MOV · 4K · 176 MB', id: '1TDqT-CdEmwZpkM2LEWsMsscLdZwmJIfH', video: 'media/dep3-lorena-evento-232c7b.mp4', poster: 'media/dep3-lorena-evento-p-442f45.jpg' }] },
+    { nome: 'Maria Inês', poster: 'media/dep3-maria-ines-accelerator-p-34c16d.jpg', partes: [{ titulo: 'Accelerator', dur: '2:36', mb: 'MOV · 4K · 336 MB', id: '1Y3CGpBQdzUhNkMUDxTh8o3kA0ZokFhdY', video: 'media/dep3-maria-ines-accelerator-c2cdbf.mp4', poster: 'media/dep3-maria-ines-accelerator-p-34c16d.jpg' }, { titulo: 'Evento', dur: '1:16', mb: 'MOV · 4K · 162 MB', id: '1Z2JUNzfc3WkHn4PJruihxAd800eRkpPl', video: 'media/dep3-maria-ines-evento-e24a90.mp4', poster: 'media/dep3-maria-ines-evento-p-07cefd.jpg' }] },
+  ],
+  itens: [
   ],
 };
 /* ================================================================ */
@@ -1112,41 +1128,55 @@ mostraDia(1);
 /* Depoimentos */
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 const dlDrive = id => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
-$('#dep').innerHTML = DEPO.dia1 ? DEPO.pessoas.map((p, i) => `
+/* um bloco por dia: pessoas com partes (Accelerator, Evento) e depoimentos sem nome, na mesma grelha */
+const GRUPOS = { dep: DEPO, dep2: typeof DEPO2 !== 'undefined' ? DEPO2 : {}, dep3: typeof DEPO3 !== 'undefined' ? DEPO3 : {} };
+function cartoes(g){
+  const G = GRUPOS[g], P = G.pessoas || [], I = G.itens || [];
+  const cp = P.map((p, i) => `
   <article class="depc rv" style="--d:${(i % 3) * .1}s">
-    <button type="button" class="ecra" data-p="${i}" data-k="0" aria-label="Ver o depoimento de ${esc(p.nome)}"><img src="${esc(p.poster)}" alt="" loading="lazy"><span class="play">${PLAY}</span></button>
+    <button type="button" class="ecra" data-g="${g}" data-p="${i}" data-k="0" aria-label="Ver o depoimento de ${esc(p.nome)}"><img src="${esc(p.poster)}" alt="" loading="lazy"><span class="play">${PLAY}</span></button>
     <h3>${esc(p.nome)}</h3>
     <div class="partes">${p.partes.map((q, k) => `
-      <div class="parte"><button type="button" data-p="${i}" data-k="${k}"><span class="pl">${PLAY}</span><span><b>${esc(q.titulo)}</b><small>${esc(q.dur)} · 4K</small></span></button><a href="${q.id ? dlDrive(q.id) : (DEPO.pasta || '#')}" target="_blank" rel="noopener" aria-label="Descarregar ${esc(p.nome)}, ${esc(q.titulo)}" title="Descarregar · ${esc(q.mb)}">${SETA}</a></div>`).join('')}
+      <div class="parte"><button type="button" data-g="${g}" data-p="${i}" data-k="${k}"><span class="pl">${PLAY}</span><span><b>${esc(q.titulo)}</b><small>${esc(q.dur)} · 4K</small></span></button><a href="${q.id ? dlDrive(q.id) : (G.pasta || '#')}" target="_blank" rel="noopener" aria-label="Descarregar ${esc(p.nome)}, ${esc(q.titulo)}" title="Descarregar · ${esc(q.mb)}">${SETA}</a></div>`).join('')}
     </div>
-  </article>`).join('') : '';
-$('#dep2').innerHTML = DEPO2.itens.map((q, i) => `
-  <article class="depc rv" style="--d:${(i % 3) * .1}s">
-    <button type="button" class="ecra" data-v="${i}" aria-label="Ver o ${esc(q.nome)}"><img src="${esc(q.poster)}" alt="" loading="lazy"><span class="play">${PLAY}</span></button>
-    <div class="partes"><div class="parte"><button type="button" data-v="${i}"><span class="pl">${PLAY}</span><span><b>${esc(q.nome)}</b><small>${esc(q.dur)} · 4K</small></span></button><a href="${dlDrive(q.id)}" target="_blank" rel="noopener" aria-label="Descarregar o ${esc(q.nome)}" title="Descarregar o original · ${esc(q.mb)}">${SETA}</a></div></div>
   </article>`).join('');
+  const ci = I.map((q, i) => `
+  <article class="depc rv" style="--d:${((P.length + i) % 3) * .1}s">
+    <button type="button" class="ecra" data-g="${g}" data-v="${i}" aria-label="Ver o ${esc(q.nome)}"><img src="${esc(q.poster)}" alt="" loading="lazy"><span class="play">${PLAY}</span></button>
+    <div class="partes"><div class="parte"><button type="button" data-g="${g}" data-v="${i}"><span class="pl">${PLAY}</span><span><b>${esc(q.nome)}</b><small>${esc(q.dur)} · 4K</small></span></button><a href="${dlDrive(q.id)}" target="_blank" rel="noopener" aria-label="Descarregar o ${esc(q.nome)}" title="Descarregar o original · ${esc(q.mb)}">${SETA}</a></div></div>
+  </article>`).join('');
+  return cp + ci;
+}
+const nDep = g => (GRUPOS[g].pessoas || []).reduce((t, p) => t + p.partes.length, 0) + (GRUPOS[g].itens || []).length;
+$('#dep').innerHTML = DEPO.dia1 ? cartoes('dep') : '';
+$('#dep2').innerHTML = cartoes('dep2'); $('#dep2N').textContent = nDep('dep2');
+$('#dep3').innerHTML = cartoes('dep3'); $('#dep3N').textContent = nDep('dep3');
 $('#dep1Box').hidden = !DEPO.dia1;
-$('#depPasta').href = DEPO2.pasta;
+$('#dep3Box').hidden = !nDep('dep3');
+$('#depPasta').href = GRUPOS.dep2.pasta || '#';
+if (GRUPOS.dep3.pasta) $('#depPasta3').href = GRUPOS.dep3.pasta;
 if (DEPO.dia1 && DEPO.pasta) $('#depPasta1').href = DEPO.pasta;
 const vp = $('#vp');
-function vpAbre(i, k){
-  const p = DEPO.pessoas[i], q = p.partes[k]; if (!q) return;
-  if (q.video) { const v = $('#vpV'); $('#vpF').hidden = true; v.hidden = false; v.poster = q.poster || p.poster; v.src = q.video; $('#vpC').textContent = `${p.nome} · ${q.titulo} · ${q.dur}`; vp.hidden = false; document.body.style.overflow = 'hidden'; v.play().catch(() => {}); return; }
-  if (!q.id) { if (DEPO.pasta) open(DEPO.pasta, '_blank', 'noopener'); return; }
+function vpMostra(video, poster, legenda){
+  const v = $('#vpV'); $('#vpF').hidden = true; v.hidden = false; v.poster = poster; v.src = video;
+  $('#vpC').textContent = legenda; vp.hidden = false; document.body.style.overflow = 'hidden'; v.play().catch(() => {});
+}
+function vpAbre(g, i, k){
+  const G = GRUPOS[g], p = (G.pessoas || [])[i], q = p && p.partes[k]; if (!q) return;
+  if (q.video) return vpMostra(q.video, q.poster || p.poster, `${p.nome} · ${q.titulo} · ${q.dur}`);
+  if (!q.id) { if (G.pasta) open(G.pasta, '_blank', 'noopener'); return; }
   $('#vpV').hidden = true; $('#vpF').hidden = false;
   $('#vpF').src = `https://drive.google.com/file/d/${q.id}/preview`;
   $('#vpC').textContent = `${p.nome} · ${q.titulo} · ${q.dur}`;
   vp.hidden = false; document.body.style.overflow = 'hidden';
 }
-function vpVideo(i){
-  const q = DEPO2.itens[i]; if (!q) return;
-  const v = $('#vpV'); $('#vpF').hidden = true; v.hidden = false; v.poster = q.poster; v.src = q.video;
-  $('#vpC').textContent = `${q.nome} · ${q.dur}`;
-  vp.hidden = false; document.body.style.overflow = 'hidden'; v.play().catch(() => {});
+function vpVideo(g, i){
+  const q = (GRUPOS[g].itens || [])[i]; if (!q) return;
+  vpMostra(q.video, q.poster, `${q.nome} · ${q.dur}`);
 }
 const vpFecha = () => { vp.hidden = true; document.body.style.overflow = ''; $('#vpF').removeAttribute('src'); const v = $('#vpV'); v.pause(); v.removeAttribute('src'); v.load(); };
-$$('#dep button[data-p]').forEach(b => b.onclick = () => vpAbre(+b.dataset.p, +b.dataset.k));
-$$('#dep2 button[data-v]').forEach(b => b.onclick = () => vpVideo(+b.dataset.v));
+$$('#depoimentos button[data-p]').forEach(b => b.onclick = () => vpAbre(b.dataset.g, +b.dataset.p, +b.dataset.k));
+$$('#depoimentos button[data-v]').forEach(b => b.onclick = () => vpVideo(b.dataset.g, +b.dataset.v));
 $('#vpX').onclick = vpFecha;
 vp.addEventListener('click', e => { if (e.target === vp || e.target.classList.contains('vp-in')) vpFecha(); });
 addEventListener('keydown', e => { if (!vp.hidden && e.key === 'Escape') vpFecha(); });

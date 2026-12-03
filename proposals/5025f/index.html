@@ -876,6 +876,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 #depoimentos .rlc .dia{font-size:10px;letter-spacing:.1em}
 @media (max-width:1100px){#depoimentos .rl{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:860px){#nuggets .rl,#depoimentos .rl{grid-template-columns:1fr 1fr}}
+/* dois vídeos do evento lado a lado, sem esticarem até à largura toda */
+#reel .rl{grid-template-columns:repeat(2,minmax(0,340px));gap:44px;justify-content:center}
+@media (max-width:760px){#reel .rl{grid-template-columns:1fr 1fr;gap:16px}}
 </style>
 </head>
 <body><!--email_off-->
@@ -914,10 +917,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <section class="sec escuro vids-sec" id="reel">
   <div class="wrap">
     <div class="fotos-cab">
-      <div class="num rv"><b>01</b><span>[ O reel ]</span></div>
+      <div class="num rv"><b>01</b><span>[ Os vídeos do evento ]</span></div>
       <div>
-        <h2 class="tit lin" data-lin="O dia inteiro|num só vídeo"></h2>
-        <p class="sub rv" style="--d:.2s">Um reel vertical com os melhores momentos do evento, editado com música e legendas, pronto a publicar.</p>
+        <h2 class="tit lin" data-lin="O ProLeader Day|em dois vídeos"></h2>
+        <p class="sub rv" style="--d:.2s">Dois vídeos verticais, editados com música e legendas, prontos a publicar: o reel com os depoimentos das mentoradas e a Patrícia em palco.</p>
       </div>
     </div>
     <div class="rl" id="rl"></div>
@@ -973,7 +976,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     <div>
       <div class="num rv"><b>05</b><span>[ A sua aprovação ]</span></div>
       <h2 class="tit lin" style="margin-top:26px" data-lin="Está tudo bem,|ou ajustamos?"></h2>
-      <p class="sub rv">Quando o reel estiver pronto, escolha uma opção. Se quiser alterações, escreva-as na caixa: pode marcar o momento exato do vídeo com um clique. A mensagem segue já escrita por WhatsApp ou email.</p>
+      <p class="sub rv">Escolha o vídeo e uma das opções. Se quiser alterações, escreva-as na caixa: pode marcar o momento exato do vídeo com um clique. A mensagem segue já escrita por WhatsApp ou email.</p>
     </div>
     <form class="pedido rv" id="form" style="--d:.15s" novalidate>
       <div class="vsel" id="vsel"></div>
@@ -1217,8 +1220,11 @@ function fim(){
 const EVENTO = { inicio: '2026-11-21T08:00:00Z', fim: '2026-11-21T19:00:00Z' }; // 21 nov das 8h às 19h em Lisboa (novembro = UTC); a partir daí o topo passa ao agradecimento
 const REEL = { id: 'vReel', etiqueta: 'Reel · 1:21', titulo: 'O reel do evento', quando: 'Em edição depois do evento',
   texto: 'Editado nos cinco dias a seguir ao evento. Quando estiver pronto, aparece aqui para ver, aprovar e descarregar.',
-  pronto: 'O reel está pronto', textoPronto: 'Veja com calma e diga-nos mais abaixo se está aprovado ou se quer alterações.',
+  pronto: 'O reel do evento', textoPronto: 'Os depoimentos das mentoradas, com imagens do dia.',
   poster: 'media/reel-v1.jpg', video: 'media/reel-v1.mp4', dl: 'https://drive.google.com/uc?export=download&id=1CVvFk1oX82Sbg2t8fLh64erzWfD6MP9e', peso: 'Vertical 4K · 170 MB' };
+/* Segundo vídeo (timeline "Video2", exportado a 2 dez): a Patrícia em palco, com legendas brancas palavra a palavra. */
+const REEL2 = { id: 'vReel2', etiqueta: 'Vídeo · 1:15', pronto: 'A Patrícia em palco', textoPronto: 'A Patrícia a falar para a sala, com legendas.',
+  poster: 'media/reel2-v1.jpg', video: 'media/reel2-v1.mp4', dl: 'https://drive.google.com/uc?export=download&id=1jGIsmmnVTIt_MimlfJH_WygamcNyVWt9', peso: 'Vertical 1080p · 105 MB' };
 const NUGGETS = [];
 /* Vídeos (brutos longos da timeline "Cortes", exportados a 21 nov): alguns em versão leve na página, todos na pasta da Drive. */
 const VIDEOS = {
@@ -1258,9 +1264,9 @@ contagem({
   ...EVENTO,
   durante: () => ({ a: 'É hoje', b: 'o grande dia', estado: 'Hoje · 21 de novembro', lado: 'Estamos consigo a registar o dia. As primeiras fotografias e os primeiros vídeos já estão nesta página; o reel chega nos próximos dias.' }),
   depois: () => ({ a: 'Muito obrigado', b: 'pela confiança', estado: 'ProLeader Day · 21 de novembro de 2026',
-    lado: 'Patrícia, obrigado por voltar a confiar em nós para registar o ProLeader Day. Foi um privilégio viver este dia convosco. ' + (REEL.video ? 'O reel está pronto para a sua aprovação, e os vídeos e as fotografias estão mais abaixo.' : 'As fotografias e os vídeos para as redes já estão nesta página, e o reel chega até 26 de novembro.') }),
+    lado: 'Patrícia, obrigado por voltar a confiar em nós para registar o ProLeader Day. Foi um privilégio viver este dia convosco. ' + (REEL.video ? 'Os dois vídeos do evento estão prontos para a sua aprovação, e os vídeos para as redes e as fotografias estão mais abaixo.' : 'As fotografias e os vídeos para as redes já estão nesta página, e o reel chega até 26 de novembro.') }),
 });
-reels($('#rl'), [REEL], true);
+reels($('#rl'), [REEL, REEL2], false);
 reels($('#rlb'), VIDEOS.itens, false);
 $('#vidsIco').innerHTML = ICO.certo;
 $('#vidsTxt').innerHTML = `Os ${VIDEOS.total} vídeos estão na Drive<small>Em alta qualidade, um ficheiro por vídeo, para ver e descarregar.</small>`;
@@ -1269,11 +1275,11 @@ reels($('#rld'), DEPOIMENTOS.itens, false);
 $('#depIco').innerHTML = ICO.certo;
 $('#depTxt').innerHTML = `Os ${DEPOIMENTOS.itens.length} depoimentos estão na Drive<small>Em alta qualidade, um ficheiro por pessoa, para ver e descarregar.</small>`;
 $('#depBtn').href = DEPOIMENTOS.pasta;
-$$('#rlb video, #rld video').forEach(v => v.addEventListener('play', () => $$('#rlb video, #rld video').forEach(o => { if (o !== v) o.pause(); })));
+$$('#rl video, #rlb video, #rld video').forEach(v => v.addEventListener('play', () => $$('#rl video, #rlb video, #rld video').forEach(o => { if (o !== v) o.pause(); })));
 if (!NUGGETS.length) $('#lista').hidden = true;
 else listaDownloads($('#lista'), NUGGETS, { img: 'media/topo2-da8d88.jpg', est: 'Depois do evento', titulo: 'Os nuggets do evento', texto: 'Cada corte fica num ficheiro próprio, vertical, para descarregar diretamente desta lista.' });
 fotografias(FOTOS);
-if (REEL.video) aprovacao({ codigo: 'patrivll5f', cliente: 'Patrícia Teixeira', pecas: [{ n: '01', nome: 'Reel', sub: 'versão 1', peca: 'o reel do evento', id: 'vReel', marca: 'Reel' }] });
+if (REEL.video) aprovacao({ codigo: 'patrivll5f', cliente: 'Patrícia Teixeira', pecas: [{ n: '01', nome: 'Reel', sub: 'versão 1', peca: 'o reel do evento', id: 'vReel', marca: 'Reel' }, { n: '02', nome: 'Patrícia em palco', sub: 'versão 1', peca: 'o vídeo da Patrícia em palco', id: 'vReel2', marca: 'Palco' }] });
 else { $('#aprovacao').remove(); $$('a[href="#aprovacao"]').forEach(a => a.remove()); }
 fim();
 </script>

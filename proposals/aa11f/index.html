@@ -874,7 +874,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   <nav><a href="#reels">Os reels</a></nav>
   <a class="marca" href="https://creativesete.com/"><img src="/assets/logo_dark.png" alt="CreativeSete"></a>
   <nav class="dir"><a href="https://drive.google.com/drive/folders/14995R-dt_HaXs8cqFozIaA_8uv6cbznP" target="_blank" rel="noopener">Pasta na Drive</a><a href="#aprovacao">Aprovação</a><a href="#contacto">Falar connosco</a></nav>
-  <a class="pill falar" href="#reels">Ver o Reel 1</a>
+  <a class="pill falar" href="#reels">Ver os reels</a>
 </div></header>
 
 <main class="caixa">
@@ -897,7 +897,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     <div class="lado">
       <p id="ladoTxt">Esta é a sua página para os cinco reels. Aqui tem tudo sobre o dia da gravação e, depois, cada reel para ver, aprovar e descarregar.</p>
       <div class="ondas" id="ondas" aria-hidden="true"></div>
-      <a class="pill claro" href="#reels">Ver o Reel 1</a>
+      <a class="pill claro" href="#reels">Ver os reels</a>
     </div>
   </div>
 </section>
@@ -907,8 +907,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     <div class="fotos-cab">
       <div class="num rv"><b>01</b><span>[ Os reels ]</span></div>
       <div>
-        <h2 class="tit lin" data-lin="A nova versão|do Reel 1"></h2>
-        <p class="sub rv" style="--d:.2s">Partimos da versão que escolheu e fizemos as alterações que pediu: as legendas estão em português, com outra fonte, e a abertura ganhou destaque, como um título. Os outros quatro reels seguem este estilo.</p>
+        <h2 class="tit lin" data-lin="Dois reels|para ver"></h2>
+        <p class="sub rv" style="--d:.2s">O Reel 1 tem uma nova versão, com as alterações que pediu: as legendas estão em português, com outra fonte, e a abertura ganhou destaque, como um título. O Reel 3 já está pronto, no mesmo estilo. Os restantes aparecem aqui assim que estiverem prontos.</p>
       </div>
     </div>
     <div class="rl" id="rl"></div>
@@ -1170,6 +1170,9 @@ const REELS = [
     poster: '', video: null, dl: null, peso: '',
   })),
 ];
+/* 4 dez 2026: Reel 3 (Little Things) pronto, entra no terceiro lugar. */
+Object.assign(REELS[2], { etiqueta: 'Reel 3 · Versão 1', pronto: 'Little Things', textoPronto: 'O terceiro reel, já no estilo do Reel 1. Veja e diga-nos se está aprovado.',
+  video: 'media/reel3-v1-70ba6c.mp4', poster: 'media/reel3-v1-p-70ba6c.jpg', dl: 'https://drive.usercontent.google.com/download?id=1GvjcflF-uU8VxH3TDI_xDXuG1gwSjAkW&export=download&confirm=t', peso: 'MP4 · 1080 × 1920 · 124 MB', marca: 'Reel 3' });
 /* ================================================================ */
 
 base('Olá Lucas, sobre a gravação dos reels: ');
@@ -1177,7 +1180,7 @@ slideshow();
 contagem({
   ...GRAVACAO,
   durante: () => ({ a: 'Estamos', b: 'a gravar', estado: 'Hoje · Estúdio Big Style', lado: 'A gravação está a decorrer. A edição começa logo a seguir e os reels aparecem aqui, um a um.' }),
-  depois: () => ({ a: 'O Reel 1', b: 'versão 4', estado: 'Miriam Monteiro · Lontier · os cinco reels', lado: 'Preparámos uma nova versão do Reel 1. Veja e diga-nos se está aprovada: os outros quatro seguem o mesmo estilo.' }),
+  depois: () => ({ a: 'O Reel 3', b: 'está pronto', estado: 'Miriam Monteiro · Lontier · os cinco reels', lado: 'O Reel 3 já está pronto e o Reel 1 tem uma nova versão. Veja os dois e diga-nos se estão aprovados.' }),
 });
 reels($('#rl'), REELS, false);
 const prontos = REELS.filter(r => r.video);

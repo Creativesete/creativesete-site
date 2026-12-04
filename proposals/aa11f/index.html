@@ -1162,8 +1162,8 @@ function fim(){
 const GRAVACAO = { inicio: '2026-11-25T10:00:00Z', fim: '2026-11-25T14:00:00Z' }; // Lisboa em novembro = UTC
 /* 4 dez 2026: a Miriam escolheu a versão B e pediu alterações; a página mostra só a versão 2 do Reel 1. */
 const REELS = [
-  { id: 'vR1', quando: '', titulo: '', texto: '', etiqueta: 'Reel 1 · Versão 2', pronto: 'Meet Lontier', textoPronto: 'A versão que escolheu, com as alterações que pediu: legendas em português, outra fonte e a abertura em destaque, como um título.',
-    video: 'media/reel1-v2-5461f6.mp4', poster: 'media/reel1-v2-p-5461f6.jpg', dl: 'https://drive.usercontent.google.com/download?id=1xBj973TsMf6huaiQiV8L1XEM4ILOsiH6&export=download&confirm=t', peso: 'MP4 · 1080 × 1920 · 122 MB', marca: 'Reel 1' },
+  { id: 'vR1', quando: '', titulo: '', texto: '', etiqueta: 'Reel 1 · Versão 3', pronto: 'Meet Lontier', textoPronto: 'A nova versão do Reel 1, já com as alterações que pediu: legendas em português, outra fonte e a abertura em destaque, como um título.',
+    video: 'media/reel1-v3-1044c1.mp4', poster: 'media/reel1-v3-p-1044c1.jpg', dl: 'https://drive.usercontent.google.com/download?id=1Naad3YoFiDg5roHWTW0DU5Djwmr9jy0i&export=download&confirm=t', peso: 'MP4 · 1080 × 1920 · 122 MB', marca: 'Reel 1' },
   ...[2, 3, 4, 5].map(n => ({
     id: 'vR' + n, num: n, etiqueta: `Reel ${n}`, titulo: 'Em edição', quando: 'Em edição',
     texto: 'Segue o estilo do Reel 1 e aparece aqui assim que estiver pronto.',
@@ -1177,7 +1177,7 @@ slideshow();
 contagem({
   ...GRAVACAO,
   durante: () => ({ a: 'Estamos', b: 'a gravar', estado: 'Hoje · Estúdio Big Style', lado: 'A gravação está a decorrer. A edição começa logo a seguir e os reels aparecem aqui, um a um.' }),
-  depois: () => ({ a: 'O Reel 1', b: 'versão 2', estado: 'Miriam Monteiro · Lontier · os cinco reels', lado: 'O Reel 1 já tem as alterações que pediu. Veja a nova versão e diga-nos se está aprovada: os outros quatro seguem o mesmo estilo.' }),
+  depois: () => ({ a: 'O Reel 1', b: 'versão 3', estado: 'Miriam Monteiro · Lontier · os cinco reels', lado: 'Preparámos uma nova versão do Reel 1. Veja e diga-nos se está aprovada: os outros quatro seguem o mesmo estilo.' }),
 });
 reels($('#rl'), REELS, false);
 const prontos = REELS.filter(r => r.video);

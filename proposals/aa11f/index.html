@@ -907,8 +907,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     <div class="fotos-cab">
       <div class="num rv"><b>01</b><span>[ Os reels ]</span></div>
       <div>
-        <h2 class="tit lin" data-lin="Dois caminhos|para o primeiro"></h2>
-        <p class="sub rv" style="--d:.2s">O Reel 1 está pronto em duas versões, com o mesmo corte, legendas e música e grafismos diferentes. Veja as duas e escolha a que tem mais a ver com a Lontier: os outros quatro reels seguem esse estilo.</p>
+        <h2 class="tit lin" data-lin="A nova versão|do Reel 1"></h2>
+        <p class="sub rv" style="--d:.2s">Partimos da versão que escolheu e fizemos as alterações que pediu: as legendas estão em português, com outra fonte, e a abertura ganhou destaque, como um título. Os outros quatro reels seguem este estilo.</p>
       </div>
     </div>
     <div class="rl" id="rl"></div>
@@ -919,8 +919,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   <div class="wrap">
     <div>
       <div class="num rv"><b>02</b><span>[ A sua aprovação ]</span></div>
-      <h2 class="tit lin" style="margin-top:26px" data-lin="Qual prefere,|A ou B?"></h2>
-      <p class="sub rv">Escolha a versão e uma opção. Se quiser alterações, escreva-as na caixa: pode marcar o momento exato do vídeo com um clique. A mensagem segue já escrita por WhatsApp ou email. Cada reel tem duas rondas de revisão.</p>
+      <h2 class="tit lin" style="margin-top:26px" data-lin="Está como|imaginou?"></h2>
+      <p class="sub rv">Escolha uma opção. Se quiser alterações, escreva-as na caixa: pode marcar o momento exato do vídeo com um clique. A mensagem segue já escrita por WhatsApp ou email. Cada reel tem duas rondas de revisão.</p>
     </div>
     <form class="pedido rv" id="form" style="--d:.15s" novalidate>
       <div class="vsel" id="vsel"></div>
@@ -1160,16 +1160,13 @@ function fim(){
    Cada reel: pôr em video o mp4 leve (media/reelN.mp4, até 25 MB), em poster a capa, em dl o download direto da Drive,
    e em etiqueta o estado ("Versão 1 · para aprovação"). A aprovação aparece sozinha quando houver pelo menos um reel. */
 const GRAVACAO = { inicio: '2026-11-25T10:00:00Z', fim: '2026-11-25T14:00:00Z' }; // Lisboa em novembro = UTC
-/* O Reel 1 tem duas propostas de estilo (A e B): a Miriam escolhe uma e essa define os restantes. */
-const R1 = { quando: '', titulo: '', texto: '', poster: '', dl: null, peso: '' };
+/* 4 dez 2026: a Miriam escolheu a versão B e pediu alterações; a página mostra só a versão 2 do Reel 1. */
 const REELS = [
-  { ...R1, id: 'vR1a', etiqueta: 'Reel 1 · Versão A', pronto: 'Notas em papel', textoPronto: 'Os tópicos aparecem escritos à mão numa folha de papel, com os símbolos da Lontier ao fundo.',
-    video: 'media/reel1a-d983a2.mp4', poster: 'media/reel1a-p-d983a2.jpg', dl: 'https://drive.usercontent.google.com/download?id=1CoOw0HS1bbwOXgaBcEsArgAHVGH3g6EJ&export=download&confirm=t', peso: 'MP4 · 1080 × 1920 · 130 MB', marca: 'Reel 1 A', ok: 'Escolho a versão A para o Reel 1. Está aprovada, sem alterações.' },
-  { ...R1, id: 'vR1b', etiqueta: 'Reel 1 · Versão B', pronto: 'Tópicos e rota', textoPronto: 'Os tópicos entram em texto limpo e um jato bordô desenha a rota entre eles, sobre o fundo da Lontier.',
-    video: 'media/reel1b-641972.mp4', poster: 'media/reel1b-p-641972.jpg', dl: 'https://drive.usercontent.google.com/download?id=19z91lXevtG2al_VLsvnnP3KV_WEezWvw&export=download&confirm=t', peso: 'MP4 · 1080 × 1920 · 130 MB', marca: 'Reel 1 B', ok: 'Escolho a versão B para o Reel 1. Está aprovada, sem alterações.' },
+  { id: 'vR1', quando: '', titulo: '', texto: '', etiqueta: 'Reel 1 · Versão 2', pronto: 'Meet Lontier', textoPronto: 'A versão que escolheu, com as alterações que pediu: legendas em português, outra fonte e a abertura em destaque, como um título.',
+    video: 'media/reel1-v2-5461f6.mp4', poster: 'media/reel1-v2-p-5461f6.jpg', dl: 'https://drive.usercontent.google.com/download?id=1xBj973TsMf6huaiQiV8L1XEM4ILOsiH6&export=download&confirm=t', peso: 'MP4 · 1080 × 1920 · 122 MB', marca: 'Reel 1' },
   ...[2, 3, 4, 5].map(n => ({
     id: 'vR' + n, num: n, etiqueta: `Reel ${n}`, titulo: 'Em edição', quando: 'Em edição',
-    texto: 'Segue o estilo que escolher para o Reel 1 e aparece aqui assim que estiver pronto.',
+    texto: 'Segue o estilo do Reel 1 e aparece aqui assim que estiver pronto.',
     poster: '', video: null, dl: null, peso: '',
   })),
 ];
@@ -1180,7 +1177,7 @@ slideshow();
 contagem({
   ...GRAVACAO,
   durante: () => ({ a: 'Estamos', b: 'a gravar', estado: 'Hoje · Estúdio Big Style', lado: 'A gravação está a decorrer. A edição começa logo a seguir e os reels aparecem aqui, um a um.' }),
-  depois: () => ({ a: 'O Reel 1', b: 'está pronto', estado: 'Miriam Monteiro · Lontier · os cinco reels', lado: 'Preparámos o primeiro reel em duas versões. Escolha a que prefere e os outros quatro seguem o mesmo estilo.' }),
+  depois: () => ({ a: 'O Reel 1', b: 'versão 2', estado: 'Miriam Monteiro · Lontier · os cinco reels', lado: 'O Reel 1 já tem as alterações que pediu. Veja a nova versão e diga-nos se está aprovada: os outros quatro seguem o mesmo estilo.' }),
 });
 reels($('#rl'), REELS, false);
 const prontos = REELS.filter(r => r.video);

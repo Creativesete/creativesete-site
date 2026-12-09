@@ -907,8 +907,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     <div class="fotos-cab">
       <div class="num rv"><b>01</b><span>[ Os reels ]</span></div>
       <div>
-        <h2 class="tit lin" data-lin="Dois reels|para ver"></h2>
-        <p class="sub rv" style="--d:.2s">O Reel 1 tem uma nova versão, com as alterações que pediu: as legendas estão em português, com outra fonte, e a abertura ganhou destaque, como um título. O Reel 3 já está pronto, no mesmo estilo. Os restantes aparecem aqui assim que estiverem prontos.</p>
+        <h2 class="tit lin" data-lin="Três reels|para ver"></h2>
+        <p class="sub rv" style="--d:.2s">O Reel 2 já está pronto, no mesmo estilo dos anteriores. Junta-se ao Reel 1, na versão com as alterações que pediu, e ao Reel 3. Os restantes aparecem aqui assim que estiverem prontos.</p>
       </div>
     </div>
     <div class="rl" id="rl"></div>
@@ -1173,6 +1173,9 @@ const REELS = [
 /* 4 dez 2026: Reel 3 (Little Things) pronto, entra no terceiro lugar. */
 Object.assign(REELS[2], { etiqueta: 'Reel 3 · Versão 1', pronto: 'Little Things', textoPronto: 'O terceiro reel, já no estilo do Reel 1. Veja e diga-nos se está aprovado.',
   video: 'media/reel3-v1-70ba6c.mp4', poster: 'media/reel3-v1-p-70ba6c.jpg', dl: 'https://drive.usercontent.google.com/download?id=1GvjcflF-uU8VxH3TDI_xDXuG1gwSjAkW&export=download&confirm=t', peso: 'MP4 · 1080 × 1920 · 124 MB', marca: 'Reel 3' });
+/* 9 dez 2026: Reel 2 (Private Jets) pronto, entra no segundo lugar. */
+Object.assign(REELS[1], { etiqueta: 'Reel 2 · Versão 1', pronto: 'Private Jets', textoPronto: 'O segundo reel, no mesmo estilo dos anteriores. Veja e diga-nos se está aprovado.',
+  video: 'media/reel2-v1-605fae.mp4', poster: 'media/reel2-v1-p-605fae.jpg', dl: 'https://drive.usercontent.google.com/download?id=1D2poOvjhbr4mzINrX-c4TEIaoarq5wo5&export=download&confirm=t', peso: 'MP4 · 1080 × 1920 · 138 MB', marca: 'Reel 2' });
 /* ================================================================ */
 
 base('Olá Lucas, sobre a gravação dos reels: ');
@@ -1180,7 +1183,7 @@ slideshow();
 contagem({
   ...GRAVACAO,
   durante: () => ({ a: 'Estamos', b: 'a gravar', estado: 'Hoje · Estúdio Big Style', lado: 'A gravação está a decorrer. A edição começa logo a seguir e os reels aparecem aqui, um a um.' }),
-  depois: () => ({ a: 'O Reel 3', b: 'está pronto', estado: 'Miriam Monteiro · Lontier · os cinco reels', lado: 'O Reel 3 já está pronto e o Reel 1 tem uma nova versão. Veja os dois e diga-nos se estão aprovados.' }),
+  depois: () => ({ a: 'O Reel 2', b: 'está pronto', estado: 'Miriam Monteiro · Lontier · os cinco reels', lado: 'O Reel 2 já está pronto e junta-se ao Reel 1 e ao Reel 3. Veja os três e diga-nos se estão aprovados.' }),
 });
 reels($('#rl'), REELS, false);
 const prontos = REELS.filter(r => r.video);

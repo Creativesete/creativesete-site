@@ -920,7 +920,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       <div class="num rv"><b>02</b><span>[ Na íntegra ]</span></div>
       <div>
         <h2 class="tit lin" data-lin="Todas as palestras,|do início ao fim"></h2>
-        <p class="sub rv" style="--d:.2s">A captação completa dos três dias, dividida por palestra, com o som sincronizado e a cor acertada. Escolham o dia e descarreguem cada palestra.</p>
+        <p class="sub rv" style="--d:.2s">A captação completa dos três dias, com o som sincronizado e a cor acertada. Cada dia tem a manhã e a tarde em dois ficheiros: o palco e o ecrã com os slides. São ficheiros grandes; abrem na Drive, de onde se descarregam.</p>
       </div>
     </div>
     <div class="dias rv" id="dias" role="tablist"></div>
@@ -1000,7 +1000,26 @@ const SAMEDAY = [
   { dia: 'Dia 2', data: 'Sábado, 28 de novembro', quando: 'Chega na noite de sábado', poster: 'media/sd2-p-0c847c.jpg', video: 'media/sd2-0c847c.mp4', dl: 'https://drive.usercontent.google.com/download?id=1uL5HTxXQderPMbn5cxMyDrHX_-X818Ww&export=download&confirm=t', peso: 'MP4 · Full HD · 280 MB' },
   { dia: 'Dia 3', data: 'Domingo, 29 de novembro', quando: 'Chega na noite de domingo', poster: 'media/sd3-p-977dc5.jpg', video: 'media/sd3-977dc5.mp4', dl: 'https://drive.usercontent.google.com/download?id=14oCp4J6WG2kUexm9GtFyfYNjV9zcUVNB&export=download&confirm=t', peso: 'MP4 · 1080p · 106 MB' },
 ];
-const INTEGRA = { 1: [], 2: [], 3: [] };
+const INTEGRA = {
+  1: [
+    { titulo: 'Manhã · palco', orador: 'Captação do palco com som', duracao: 'MOV · 23,1 GB', dl: 'https://drive.google.com/file/d/1p3AKt9ntj4PKTt1fUoKV_8v59nndxNa0/view' },
+    { titulo: 'Manhã · slides', orador: 'Ecrã com os slides projetados', duracao: 'MOV · 5,9 GB', dl: 'https://drive.google.com/file/d/1d_VL2pduXs4LneEidLuykvXSq51vxnSD/view' },
+    { titulo: 'Tarde · palco', orador: 'Captação do palco com som', duracao: 'MOV · 30,6 GB', dl: 'https://drive.google.com/file/d/1wZAWitr6INbDj-NATpBaz4aJsdAJJy83/view' },
+    { titulo: 'Tarde · slides', orador: 'Ecrã com os slides projetados', duracao: 'MOV · 8,6 GB', dl: 'https://drive.google.com/file/d/1FsUjrtGu4tfBbPJz7hMXm3xnASHLPz1q/view' }
+  ],
+  2: [
+    { titulo: 'Manhã · palco', orador: 'Captação do palco com som', duracao: 'MOV · 21,5 GB', dl: 'https://drive.google.com/file/d/1wHmv0S3hW-QV9YZF1QdQaFCNUeB5awOw/view' },
+    { titulo: 'Manhã · slides', orador: 'Ecrã com os slides projetados', duracao: 'MOV · 5,5 GB', dl: 'https://drive.google.com/file/d/1waKv3Xl-BSDB-Wku9koKZA93lRf35_sQ/view' },
+    { titulo: 'Tarde · palco', orador: 'Captação do palco com som', duracao: 'MOV · 32,9 GB', dl: 'https://drive.google.com/file/d/18wph19qeyJtm3SgqeSIsu_0kCQt3wjOI/view' },
+    { titulo: 'Tarde · slides', orador: 'Ecrã com os slides projetados', duracao: 'MOV · 10,6 GB', dl: 'https://drive.google.com/file/d/1WH0Qr7-Tx7_dZzy2sm6BhG0qwCccUCN0/view' }
+  ],
+  3: [
+    { titulo: 'Manhã · palco', orador: 'Captação do palco com som', duracao: 'MOV · 28,8 GB', dl: 'https://drive.google.com/file/d/1waFMzrFuSP0a1yOCt0vpn-tr9PJ_xl2f/view' },
+    { titulo: 'Manhã · slides', orador: 'Ecrã com os slides projetados', duracao: 'MOV · 10,3 GB', dl: 'https://drive.google.com/file/d/1eaaKS97l-87tFeGd-PEtDZ93KyKhnJj8/view' },
+    { titulo: 'Tarde · palco', orador: 'Captação do palco com som', duracao: 'MOV · 27,7 GB', dl: 'https://drive.google.com/file/d/11DGOnRZ58fF7oqIpRK1k0QzO0yEKfEm8/view' },
+    { titulo: 'Tarde · slides', orador: 'Ecrã com os slides projetados', duracao: 'MOV · 10,5 GB', dl: 'https://drive.google.com/file/d/10i1nGpzaI4OZSEKV7wRyZ7mG7Axscf-K/view' }
+  ],
+};
 /* Fotografias: a galeria completa vive no Pixieset; na página fica uma seleção por dia (media/f/g e media/f/t). */
 const FOTOS = {
   galeria: 'https://clients.creativesete.com/masterandscale26/',

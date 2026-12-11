@@ -1090,7 +1090,7 @@ function reels(el, itens, um){
     <article class="rlc rv" style="--d:${(i % 5) * .08}s">
       ${r.video
         ? `<div class="ecra"><video id="${esc(r.id)}" src="${esc(r.video)}" poster="${esc(r.poster || '')}" controls playsinline preload="metadata"></video></div>`
-        : `<div class="ecra espera${r.poster ? '' : ' sem'}">${r.poster ? `<img src="${esc(r.poster)}" alt="" loading="lazy">` : ''}${um ? '' : `<span class="rnum">${dd(i + 1)}</span>`}<span class="rsel"><i></i>${esc(r.quando || 'Em edição')}</span></div>`}
+        : `<div class="ecra espera${r.poster ? '' : ' sem'}">${r.poster ? `<img src="${esc(r.poster)}" alt="" loading="lazy">` : ''}${um ? '' : `<span class="rnum">${dd(r.num || i + 1)}</span>`}<span class="rsel"><i></i>${esc(r.quando || 'Em edição')}</span></div>`}
       <div class="txt">
         <span class="dia">${esc(r.etiqueta || '')}</span>
         <h3>${esc(r.video ? (r.pronto || 'Pronto para aprovação') : (r.titulo || 'Em breve'))}</h3>
@@ -1222,9 +1222,9 @@ const REEL = { id: 'vReel', etiqueta: 'Reel · 1:21', titulo: 'O reel do evento'
   texto: 'Editado nos cinco dias a seguir ao evento. Quando estiver pronto, aparece aqui para ver, aprovar e descarregar.',
   pronto: 'O reel do evento', textoPronto: 'Os depoimentos das mentoradas, com imagens do dia.',
   poster: 'media/reel-v1.jpg', video: 'media/reel-v1.mp4', dl: 'https://drive.google.com/uc?export=download&id=1CVvFk1oX82Sbg2t8fLh64erzWfD6MP9e', peso: 'Vertical 4K · 170 MB' };
-/* Segundo vídeo (timeline "Video2", exportado a 2 dez): a Patrícia em palco, com legendas brancas palavra a palavra. */
+/* Segundo vídeo (timeline "Video2", versão 2 exportada a 11 dez, com duas falas trocadas e legendas no estilo da Miriam): a Patrícia em palco, com legendas brancas palavra a palavra. */
 const REEL2 = { id: 'vReel2', etiqueta: 'Vídeo · 1:15', pronto: 'A Patrícia em palco', textoPronto: 'A Patrícia a falar para a sala, com legendas.',
-  poster: 'media/reel2-v1.jpg', video: 'media/reel2-v1.mp4', dl: 'https://drive.google.com/uc?export=download&id=1jGIsmmnVTIt_MimlfJH_WygamcNyVWt9', peso: 'Vertical 1080p · 105 MB' };
+  poster: 'media/reel2-v2.jpg', video: 'media/reel2-v2.mp4', dl: 'https://drive.google.com/uc?export=download&id=1jGIsmmnVTIt_MimlfJH_WygamcNyVWt9', peso: 'Vertical 1080p · 105 MB' };
 const NUGGETS = [];
 /* Vídeos (brutos longos da timeline "Cortes", exportados a 21 nov): alguns em versão leve na página, todos na pasta da Drive. */
 const VIDEOS = {
@@ -1279,7 +1279,7 @@ $$('#rl video, #rlb video, #rld video').forEach(v => v.addEventListener('play', 
 if (!NUGGETS.length) $('#lista').hidden = true;
 else listaDownloads($('#lista'), NUGGETS, { img: 'media/topo2-da8d88.jpg', est: 'Depois do evento', titulo: 'Os nuggets do evento', texto: 'Cada corte fica num ficheiro próprio, vertical, para descarregar diretamente desta lista.' });
 fotografias(FOTOS);
-if (REEL.video) aprovacao({ codigo: 'patrivll5f', cliente: 'Patrícia Teixeira', pecas: [{ n: '01', nome: 'Reel', sub: 'versão 1', peca: 'o reel do evento', id: 'vReel', marca: 'Reel' }, { n: '02', nome: 'Patrícia em palco', sub: 'versão 1', peca: 'o vídeo da Patrícia em palco', id: 'vReel2', marca: 'Palco' }] });
+if (REEL.video) aprovacao({ codigo: 'patrivll5f', cliente: 'Patrícia Teixeira', pecas: [{ n: '01', nome: 'Reel', sub: 'versão 1', peca: 'o reel do evento', id: 'vReel', marca: 'Reel' }, { n: '02', nome: 'Patrícia em palco', sub: 'versão 2', peca: 'o vídeo da Patrícia em palco', id: 'vReel2', marca: 'Palco' }] });
 else { $('#aprovacao').remove(); $$('a[href="#aprovacao"]').forEach(a => a.remove()); }
 fim();
 </script>

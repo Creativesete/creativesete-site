@@ -797,11 +797,36 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   .tira{grid-template-columns:repeat(2,1fr)}
   .tira figure:nth-child(n+3){display:none}
 }
+
+/* episódio 01 (11 dez 2026) */
+.ep{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:48px;align-items:start;margin-top:56px}
+.ecra16{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ecra16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ep .est{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ar2)}
+.ep .est i{width:8px;height:8px;border-radius:50%;background:var(--ar2);animation:pulsa 1.8s ease-out infinite}
+.ep h3{margin-top:16px;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1;color:#fff}
+.ep p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.72)}
+.ep .dl{margin-top:22px}
+.aprova{margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
+.aprova .esc{display:flex;flex-wrap:wrap;gap:8px}
+.aprova .esc button{font:inherit;font-size:14px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.aprova .esc button:hover{border-color:var(--ar2)}
+.aprova .esc button.on{background:var(--ar2);border-color:var(--ar2);color:var(--carvao)}
+.aprova textarea{display:none;width:100%;margin-top:14px;min-height:110px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:14.5px;resize:vertical}
+.aprova textarea:focus{outline:none;border-color:var(--ar2)}
+.aprova.mu textarea{display:block}
+.aprova .envia{display:none;gap:10px;flex-wrap:wrap;margin-top:16px}
+.aprova .envia .pill{margin-top:0}
+.aprova.ok .envia,.aprova.mu .envia{display:flex}
+.aprova .pill.linha{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.aprova .pill.linha:hover{background:var(--ar);box-shadow:none}
+.dia .st.pronto{color:var(--ar)}
+@media (max-width:960px){.ep{grid-template-columns:minmax(0,1fr);gap:34px}}
 </style>
 </head>
 <body><!--email_off-->
 <header class="nav" id="nav"><div class="in">
-  <nav><a href="#gravamos">O que gravámos</a><a href="#edicao">A edição</a><a href="#escolhas">As escolhas</a><a href="#fotos">O brunch</a></nav>
+  <nav><a href="#gravamos">O que gravámos</a><a href="#episodio">O episódio</a><a href="#edicao">A edição</a><a href="#escolhas">As escolhas</a><a href="#fotos">O brunch</a></nav>
   <a class="marca" href="https://creativesete.com/"><img src="/assets/logo_dark.png" alt="CreativeSete"></a>
   <nav class="dir"><a href="https://clients.creativesete.com/saraneves/" target="_blank" rel="noopener">Galeria</a></nav>
   <a class="pill falar" href="https://clients.creativesete.com/saraneves/" target="_blank" rel="noopener">Galeria</a>
@@ -819,9 +844,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       <h1 id="h1"><span class="l"><span style="--i:0">Do Forte de Gaia</span></span><span class="l"><span style="--i:1"><em>às vossas alunas.</em></span></span></h1>
     </div>
     <div class="lado">
-      <p>Gravámos dois dias no Porto: a 23 de novembro, o podcast no Forte de Gaia, e a 24, a mentoria ao vivo nos espaços de cinco alunas. Estamos a editar e queremos mostrar-vos o caminho que escolhemos, para decidirmos juntos antes de fecharmos os episódios.</p>
+      <p>Gravámos dois dias no Porto: a 23 de novembro, o podcast no Forte de Gaia, e a 24, a mentoria ao vivo nos espaços de cinco alunas. O primeiro episódio da mentoria, com a Sofia Santos, já está pronto para verem. Os restantes seguem o mesmo caminho, e queremos decidir convosco cada elemento da edição.</p>
       <div class="ondas" id="ondas" aria-hidden="true"></div>
-      <a class="pill claro" href="#edicao">Ver como estamos a editar</a>
+      <a class="pill claro" href="#episodio">Ver o primeiro episódio</a>
     </div>
   </div>
 </section>
@@ -847,17 +872,47 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
         <span class="k">24 de novembro · Porto, Gondomar e Matosinhos</span>
         <h3>A mentoria ao vivo</h3>
         <p>A Sara foi ao espaço de cinco alunas e fez a mentoria ali mesmo. Cada visita é um episódio em formato vlog.</p>
-        <ol><li><span class="n">01</span><span>Sofia Santos <small>· SS To Beauty</small></span><span class="st">Primeira versão</span></li><li><span class="n">02 a 05</span><span>As outras quatro alunas</span><span class="st">Em edição</span></li></ol>
+        <ol><li><span class="n">01</span><span>Sofia Santos <small>· SS To Beauty</small></span><span class="st pronto">Para aprovação</span></li><li><span class="n">02 a 05</span><span>As outras quatro alunas</span><span class="st">Em edição</span></li></ol>
       </div>
     </div>
     <div class="tira"><figure class="rv" style="--d:0.00s"><img src="media/m24-f5.jpg" alt="" loading="lazy"></figure><figure class="rv" style="--d:0.07s"><img src="media/m24-f4.jpg" alt="" loading="lazy"></figure><figure class="rv" style="--d:0.14s"><img src="media/m24-f8.jpg" alt="" loading="lazy"></figure><figure class="rv" style="--d:0.21s"><img src="media/m24-f7.jpg" alt="" loading="lazy"></figure><figure class="rv" style="--d:0.28s"><img src="media/m24-f9.jpg" alt="" loading="lazy"></figure></div>
   </div>
 </section>
 
+<section class="sec escuro vids-sec" id="episodio">
+  <div class="wrap">
+    <div class="fotos-cab">
+      <div class="num rv"><b>02</b><span>[ O primeiro episódio ]</span></div>
+      <div>
+        <h2 class="tit lin" data-lin="Sofia Santos|SS To Beauty"></h2>
+        <p class="sub rv" style="--d:.2s">O primeiro episódio da mentoria ao vivo está pronto: a chegada ao espaço da Sofia, a conversa com a Sara e o plano para os próximos passos. Vejam com calma e digam-nos se aprovam ou o que querem mudar.</p>
+      </div>
+    </div>
+    <div class="ep">
+      <div class="ecra16 rv"><iframe src="https://drive.google.com/file/d/1rpub4krbo1FSNjJwB0jQESbi6-Mzw8Pr/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Mentoria ao vivo · Episódio 01 · Sofia Santos"></iframe></div>
+      <div class="ep-lado">
+        <div class="rv">
+          <span class="est"><i></i>Para aprovação</span>
+          <h3>Mentoria ao vivo · Episódio 01</h3>
+          <p>Vlog na horizontal, com 24 minutos, já com os títulos, os nomes, as dicas e o grafismo que vos mostramos abaixo.</p>
+          <div class="dl">
+            <a href="https://drive.usercontent.google.com/download?id=1rpub4krbo1FSNjJwB0jQESbi6-Mzw8Pr&export=download&confirm=t" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span><b>Descarregar em 1080p</b><small>1920 × 1080 · 24 min · 2,8 GB</small></span></a>
+          </div>
+        </div>
+        <div class="aprova rv" style="--d:.12s">
+          <div class="esc"><button type="button" data-v="ok">Aprovado, sem alterações</button><button type="button" data-v="mu">Desejo alterações</button></div>
+          <textarea id="epNota" placeholder="Indiquem o minuto e o que querem mudar, por exemplo: 12:40, trocar a dica por outra frase."></textarea>
+          <div class="envia"><a class="pill claro" id="waEp" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="pill linha" id="mailEp" href="#">Enviar por email</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec escuro" id="edicao">
   <div class="wrap">
     <div class="fotos-cab">
-      <div class="num rv"><b>02</b><span>[ Como estamos a editar ]</span></div>
+      <div class="num rv"><b>03</b><span>[ Como estamos a editar ]</span></div>
       <div>
         <h2 class="tit lin" data-lin="Como estamos|a editar"></h2>
         <p class="sub rv" style="--d:.2s">As imagens são do primeiro episódio da mentoria, com a Sofia Santos. Cada elemento aparece da mesma forma em todos os episódios. Digam-nos se gostam assim ou se preferem outra forma, e mudamos em todos.</p>
@@ -901,7 +956,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <section class="sec" id="escolhas">
   <div class="wrap">
     <div class="fotos-cab">
-      <div class="num rv"><b>03</b><span>[ As vossas escolhas ]</span></div>
+      <div class="num rv"><b>04</b><span>[ As vossas escolhas ]</span></div>
       <div>
         <h2 class="tit lin" data-lin="Fechamos|juntos"></h2>
         <p class="sub rv" style="--d:.2s">À medida que respondem, as escolhas ficam aqui. No fim, enviem-nos tudo de uma vez por WhatsApp ou por email. O podcast segue o mesmo caminho: assim que tivermos o primeiro episódio, mostramos aqui.</p>
@@ -918,7 +973,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <section class="sec" id="fotos">
   <div class="wrap">
     <div class="fotos-cab">
-      <div class="num rv"><b>04</b><span>[ O brunch · as fotografias ]</span></div>
+      <div class="num rv"><b>05</b><span>[ O brunch · as fotografias ]</span></div>
       <div>
         <h2 class="tit lin" data-lin="Sara Neves|Brunch da mentoria"></h2>
         <p class="sub rv" style="--d:.2s">A sala Renascença antes das alunas chegarem, as conversas à mesa, os detalhes e os momentos de networking. Todas editadas, na galeria, em alta resolução.</p>
@@ -936,7 +991,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <section class="sec escuro vids-sec" id="videos">
   <div class="wrap">
     <div class="fotos-cab">
-      <div class="num rv"><b>05</b><span>[ O brunch · os vídeos ]</span></div>
+      <div class="num rv"><b>06</b><span>[ O brunch · os vídeos ]</span></div>
       <div>
         <h2 class="tit lin" data-lin="Os vídeos|aprovados"></h2>
         <p class="sub rv" style="--d:.2s">O highlight do brunch, o vídeo da mentoria e os depoimentos das alunas estão aprovados e entregues, com todas as correções que nos pediram. Ficam aqui para verem e descarregarem na versão que precisarem, sempre que quiserem.</p>
@@ -1078,6 +1133,25 @@ function rolar(){
 }
 addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { rolar(); tick = false; }); }, { passive: true });
 rolar();
+
+/* episódio 01: aprovação enviada por WhatsApp ou email */
+(() => {
+  const box = $('.aprova'), ta = $('#epNota'), bt = [...box.querySelectorAll('button')];
+  const CK = 'sara-ep01-dez26', st = JSON.parse(localStorage.getItem(CK) || '{}');
+  function pinta(){
+    bt.forEach(b => b.classList.toggle('on', b.dataset.v === st.v));
+    box.classList.toggle('ok', st.v === 'ok'); box.classList.toggle('mu', st.v === 'mu');
+    const m = st.v === 'ok'
+      ? 'Olá Lucas, aprovamos o episódio 01 da mentoria ao vivo (Sofia Santos · SS To Beauty), sem alterações.\n\nSara Neves'
+      : `Olá Lucas, sobre o episódio 01 da mentoria ao vivo (Sofia Santos · SS To Beauty), queremos estas alterações:\n\n${(st.t || '').trim()}\n\nSara Neves`;
+    $('#waEp').href = `https://wa.me/351963899070?text=${encodeURIComponent(m)}`;
+    $('#mailEp').href = `mailto:contact@creativesete.com?subject=${encodeURIComponent('Mentoria ao vivo · episódio 01 · Sofia Santos')}&body=${encodeURIComponent(m)}`;
+  }
+  const guarda = () => { localStorage.setItem(CK, JSON.stringify(st)); pinta(); };
+  bt.forEach(b => b.addEventListener('click', () => { st.v = st.v === b.dataset.v ? '' : b.dataset.v; guarda(); if (st.v === 'mu') ta.focus(); }));
+  ta.addEventListener('input', () => { st.t = ta.value; guarda(); });
+  ta.value = st.t || ''; pinta();
+})();
 </script>
 </body>
 </html>

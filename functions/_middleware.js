@@ -22,6 +22,7 @@ const PROPOSTAS = {
   rafzenbcs3s: 'f9013',          // Rafael Zenke · gravações a 6 dez 2026 · diária + edição por vídeo
   critic6ak79: '5e719',          // Critical TechWorks (Diogo Marcelo) · registo fotográfico 2 h · sessão interna
   possipq7pf: 'a5f15',           // POSSIBLE Europe (Hyve) · Lisboa 12 a 14 out 2027 · proposta com quadro de equipa
+  opiniav4xfl: '2166f',          // Página de NPS da CreativeSete (nota, comentário e avaliação no Google) · ?c=<ficha CRM>&n=<nome>
 };
 
 // Propostas desativadas a 12 nov 2026: o link deixa de abrir e a pasta antiga também.

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A sua opinião · CreativeSete</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Conte-nos como foi trabalhar com a CreativeSete.">
+<meta property="og:title" content="Como foi trabalhar connosco? · CreativeSete">
+<meta property="og:description" content="Conte-nos como correu o trabalho com a CreativeSete. Leva um minuto.">
+<meta property="og:image" content="https://proposals.creativesete.com/proposals/2166f/media/topo.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --branco:#FFFFFF; --cinza:#F2F2F2; --carvao:#1F1E1E;
+  --ar:#2F5BEA; --ar2:#5B82FF; --arC:#E6ECFD;
+  --texto:#5E5A58; --tenue:#9A9592; --linha:rgba(31,30,30,.1);
+  --sans:'Geist',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,.7,.2,1); --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--carvao);color:var(--carvao);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding:16px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:inherit}
+.caixa{background:var(--branco);border-radius:32px;overflow:hidden}
+.wrap{width:min(1160px,88%);margin:0 auto}
+h1,h2,h3{font-weight:400;letter-spacing:-.015em;line-height:1.05;text-wrap:balance}
+.tit{font-size:clamp(30px,3.6vw,50px);text-transform:uppercase;color:var(--carvao)}
+.sub{font-size:15px;color:var(--texto);max-width:58ch;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:0;border-radius:999px;background:var(--carvao);color:#fff;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:background .4s,transform .5s var(--ease),opacity .3s;white-space:nowrap;cursor:pointer}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ar2);transition:transform .5s var(--ease)}
+.pill:hover{background:var(--ar);transform:translateY(-2px)}
+.pill:hover::before{transform:scale(1.6);background:#fff}
+.pill.claro{background:#fff;color:var(--carvao)}
+.pill.claro:hover{background:var(--ar);color:#fff}
+.pill.linha{background:transparent;color:var(--carvao);box-shadow:inset 0 0 0 1px var(--carvao)}
+.pill.linha:hover{background:var(--carvao);color:#fff}
+.pill[disabled]{opacity:.35;pointer-events:none}
+
+/* numeração */
+.num{display:flex;align-items:flex-start;gap:12px}
+.num b{font-size:clamp(56px,6vw,84px);font-weight:200;line-height:.8;letter-spacing:-.04em;background:linear-gradient(180deg,#8E8A8A,rgba(142,138,138,.08));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num span{font-size:12px;color:var(--tenue);white-space:nowrap}
+
+/* revelações */
+.rv{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none;filter:none}
+.lin .l{display:block;overflow:hidden;padding:.06em 0 .1em;margin-bottom:-.1em}
+.lin .l>span{display:block;transform:translateY(110%);transition:transform 1.2s var(--ease);transition-delay:calc(var(--i)*.1s)}
+.lin.on .l>span{transform:none}
+
+/* nav */
+.nav{position:fixed;left:16px;right:16px;top:16px;z-index:50;pointer-events:none}
+.nav .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding:0 40px;border-radius:32px 32px 0 0;transition:background .5s,box-shadow .5s,border-radius .5s,height .5s,margin .5s;pointer-events:auto}
+.nav nav{display:flex;gap:30px;font-size:14px;color:#fff;transition:color .5s}
+.nav nav.dir{justify-content:flex-end}
+.nav .marca img{height:17px;filter:invert(1);transition:filter .5s}
+.nav.solid .in{height:62px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(31,30,30,.08);border-radius:999px;margin:8px 8px 0}
+.nav.solid nav{color:var(--carvao)}
+.nav.solid .marca img{filter:none}
+
+/* topo */
+.hero{position:relative;height:min(86svh,820px);min-height:560px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:-5% 0 0;will-change:transform}
+.hero .mv{position:absolute;inset:-3%;transform:translate3d(var(--mx,0px),var(--my,0px),0);transition:transform 1.2s var(--ease)}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.12);filter:blur(16px) grayscale(1) brightness(.6);animation:respira 18s ease-out forwards,foco 2.4s var(--ease) .15s forwards}
+@keyframes respira{to{transform:scale(1)}}
+@keyframes foco{60%{filter:blur(2px) grayscale(.3) brightness(.9)}100%{filter:blur(0) grayscale(0) brightness(1)}}
+.hero .brilho{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(150,180,255,.16) 48%,rgba(90,130,255,.08) 52%,transparent 65%);transform:translateX(-120%);animation:varre 2.6s var(--ease) 2.2s forwards}
+@keyframes varre{to{transform:translateX(120%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,20,20,.35) 0%,rgba(20,20,20,0) 30%,rgba(20,20,20,.25) 55%,rgba(20,20,20,.82) 100%)}
+.hero .in{position:relative;z-index:3;width:min(1160px,88%);margin:0 auto;padding-bottom:64px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.onair{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:aparece 1s ease forwards .2s}
+.onair i{width:8px;height:8px;border-radius:50%;background:var(--ar2);animation:pulsa 1.8s ease-out infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(91,130,255,.7)}100%{box-shadow:0 0 0 12px rgba(91,130,255,0)}}
+@keyframes aparece{to{opacity:1}}
+.hero h1{margin-top:22px;font-size:clamp(44px,7vw,104px);text-transform:uppercase;line-height:.95;letter-spacing:-.03em}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:block;transform:translateY(105%);animation:sobe 1.3s var(--ease) forwards;animation-delay:calc(.5s + var(--i)*.12s)}
+.hero h1 em{font-style:normal;color:var(--ar2)}
+@keyframes sobe{to{transform:none}}
+.hero .lado p{font-size:16px;color:rgba(255,255,255,.85);max-width:40ch;opacity:0;animation:aparece 1.2s ease forwards 1.2s}
+.hero .lado .pill{margin-top:22px;opacity:0;animation:aparece 1.2s ease forwards 1.4s}
+
+/* secções */
+.sec{padding:120px 0}
+.cab{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+
+/* abas */
+.abas{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:var(--cinza);margin-top:56px;position:relative}
+.aba{position:relative;z-index:1;border:0;background:transparent;padding:13px 22px;border-radius:999px;font-size:14px;color:var(--texto);cursor:pointer;display:flex;align-items:center;gap:10px;transition:color .4s}
+.aba b{font-weight:500;font-size:12px;color:var(--tenue);transition:color .4s}
+.aba[aria-selected="true"]{color:#fff}
+.aba[aria-selected="true"] b{color:var(--ar2)}
+.abas .marcador{position:absolute;z-index:0;top:6px;bottom:6px;left:6px;border-radius:999px;background:var(--carvao);transition:transform .6s var(--ease),width .6s var(--ease)}
+.aba .g{width:16px;height:16px}
+.painel{margin-top:40px}
+.painel[hidden]{display:none}
+.painel.entra{animation:entra .7s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+/* NPS */
+.cartao{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}
+.perg{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.2;max-width:26ch}
+.escala{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;margin-top:28px}
+.escala button{aspect-ratio:1;min-height:44px;border:1px solid var(--linha);border-radius:14px;background:#fff;font-size:17px;font-weight:400;color:var(--carvao);cursor:pointer;transition:background .35s,color .35s,border-color .35s,transform .45s var(--ease)}
+.escala button:hover{border-color:var(--carvao);transform:translateY(-3px)}
+.escala button.on{background:var(--carvao);border-color:var(--carvao);color:#fff;transform:translateY(-3px)}
+.escala button.on.p{background:var(--ar);border-color:var(--ar)}
+.extremos{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--tenue)}
+.campo{margin-top:30px}
+.campo label{display:block;font-size:13px;color:var(--texto);margin-bottom:8px}
+.campo label small{color:var(--tenue)}
+.campo input,.campo textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--linha);background:var(--cinza);color:var(--carvao);font-size:15px;transition:border-color .3s,background .3s;resize:vertical}
+.campo textarea{min-height:110px}
+.campo input:focus,.campo textarea:focus{outline:none;border-color:var(--ar);background:#fff}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.acoes .aviso{font-size:13px;color:var(--tenue)}
+.lado-foto{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--cinza)}
+.lado-foto img{width:100%;height:100%;object-fit:cover}
+.lado-foto figcaption{position:absolute;left:16px;right:16px;bottom:16px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13.5px;color:var(--carvao);line-height:1.5}
+
+.obrigado{display:none;padding:40px;border-radius:var(--r);background:var(--cinza)}
+.obrigado.on{display:block;animation:entra .7s var(--ease)}
+.obrigado .ok{width:52px;height:52px;border-radius:50%;background:var(--carvao);display:grid;place-items:center}
+.obrigado .ok svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.obrigado h3{margin-top:22px;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em}
+.obrigado p{margin-top:10px;color:var(--texto);max-width:52ch}
+.form.sai{display:none}
+
+/* Google */
+.passos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.passos li{padding:18px 20px;border-radius:18px;background:var(--cinza);font-size:14px;color:var(--texto)}
+.passos li b{display:block;font-size:28px;font-weight:200;color:var(--carvao);line-height:1;margin-bottom:10px;letter-spacing:-.03em}
+.estrelas{display:flex;gap:6px;margin-top:6px}
+.estrelas svg{width:26px;height:26px;fill:#F4B400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;color:var(--texto);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.chips button:hover{border-color:var(--ar);color:var(--ar)}
+.chips button.on{background:var(--arC);border-color:var(--arC);color:var(--ar)}
+.g-cartao{padding:30px;border-radius:var(--r);background:var(--carvao);color:#fff}
+.g-cartao .topo{display:flex;align-items:center;gap:14px}
+.g-cartao .logo-g{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.g-cartao .logo-g svg{width:24px;height:24px}
+.g-cartao h3{font-size:20px;letter-spacing:-.01em}
+.g-cartao small{display:block;font-size:12.5px;color:rgba(255,255,255,.6)}
+.g-cartao p{margin-top:18px;font-size:14.5px;color:rgba(255,255,255,.75)}
+.g-cartao .pill{margin-top:22px}
+.copiado{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--ar2);opacity:0;transition:opacity .4s}
+.copiado.on{opacity:1}
+.g-cartao .alt{display:block;margin-top:14px;font-size:13px;color:rgba(255,255,255,.55);text-decoration:underline;text-underline-offset:3px}
+
+/* rodapé */
+.fecho{background:var(--carvao);color:#fff;padding:90px 0 28px;margin-top:0}
+.marcao{font-size:clamp(60px,14vw,220px);font-weight:300;letter-spacing:-.05em;line-height:.85;text-align:center}
+.marcao em{font-style:normal;color:var(--ar2)}
+.copy{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;font-size:12.5px;color:rgba(255,255,255,.5)}
+
+@media (max-width:960px){
+  .hero .in{grid-template-columns:1fr;gap:20px;padding-bottom:44px}
+  .cab{grid-template-columns:1fr;gap:18px}
+  .cartao{grid-template-columns:minmax(0,1fr);gap:40px}
+  .lado-foto{aspect-ratio:16/10}
+  .passos{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  body{padding:8px}
+  .caixa{border-radius:24px}
+  .nav{left:8px;right:8px;top:8px}
+  .nav .in{padding:0 22px;height:64px}
+  .nav nav{display:none}
+  .nav .in{grid-template-columns:1fr}
+  .nav .marca{justify-self:center}
+  .sec{padding:80px 0}
+  .abas{display:flex;width:100%}
+  .aba{flex:1;justify-content:center;padding:12px 10px;font-size:13px}
+  .escala{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .escala button{aspect-ratio:auto;height:48px}
+  .obrigado,.g-cartao{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none;filter:none}
+  .lin .l>span,.hero h1 .l>span{transform:none}
+  .hero .bg img{filter:none;transform:none}
+  .onair,.hero .lado p,.hero .lado .pill{opacity:1}
+}
+</style>
+</head>
+<body>
+<!--email_off-->
+<header class="nav" id="nav"><div class="in">
+  <nav><a href="#opiniao">A sua opinião</a></nav>
+  <a class="marca" href="https://creativesete.com/"><img src="/assets/logo_dark.png" alt="CreativeSete"></a>
+  <nav class="dir"><a href="https://creativesete.com/" target="_blank" rel="noopener">creativesete.com</a></nav>
+</div></header>
+
+<main class="caixa">
+
+<section class="hero" id="topo">
+  <div class="bg" id="heroBg"><div class="mv" id="heroMv"><img src="media/topo.jpg" alt=""></div></div>
+  <div class="brilho"></div>
+  <div class="in">
+    <div>
+      <p class="onair"><i></i>A sua opinião</p>
+      <h1><span class="l"><span style="--i:0" id="ola">Como foi</span></span><span class="l"><span style="--i:1">trabalhar</span></span><span class="l"><span style="--i:2"><em>connosco?</em></span></span></h1>
+    </div>
+    <div class="lado">
+      <p>Conte-nos como correu, do primeiro contacto à entrega. Leva um minuto.</p>
+      <a class="pill claro" href="#opiniao">Dar a minha opinião</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="opiniao">
+  <div class="wrap">
+    <div class="cab">
+      <div class="num rv"><b>01</b><span>[ A sua opinião ]</span></div>
+      <div>
+        <h2 class="tit lin" data-lin="A sua nota|e o seu comentário"></h2>
+        <p class="sub rv" style="--d:.2s">Primeiro a nota e o comentário, que ficam só connosco. Se quiser, a seguir pode deixar uma avaliação pública no Google.</p>
+      </div>
+    </div>
+
+    <div class="abas rv" role="tablist" aria-label="Opinião e avaliação" id="abas">
+      <span class="marcador" id="marcador" aria-hidden="true"></span>
+      <button class="aba" role="tab" id="t-nps" aria-controls="p-nps" aria-selected="true"><b>01</b>A sua nota</button>
+      <button class="aba" role="tab" id="t-google" aria-controls="p-google" aria-selected="false" tabindex="-1"><b>02</b>Avaliar no Google</button>
+    </div>
+
+    <!-- 01 · NPS -->
+    <div class="painel" role="tabpanel" id="p-nps" aria-labelledby="t-nps">
+      <div class="cartao">
+        <div>
+          <form class="form" id="form" novalidate>
+            <p class="perg">De 0 a 10, qual a probabilidade de recomendar a CreativeSete a um amigo ou colega?</p>
+            <div class="escala" id="escala" role="radiogroup" aria-label="Nota de 0 a 10"></div>
+            <div class="extremos"><span>0 · Nada provável</span><span>10 · Muito provável</span></div>
+            <div class="campo">
+              <label for="porque">O que pesou mais na sua nota? <small>(opcional)</small></label>
+              <textarea id="porque" maxlength="2000" placeholder="O que correu bem, o que podia ter corrido melhor."></textarea>
+            </div>
+            <div class="campo">
+              <label for="nome">O seu nome e a empresa <small>(opcional)</small></label>
+              <input id="nome" type="text" maxlength="120" autocomplete="name" placeholder="Por exemplo: Ana Silva, Marca X">
+            </div>
+            <div class="acoes">
+              <button class="pill" type="submit" id="enviar" disabled>Enviar a minha opinião</button>
+              <span class="aviso" id="aviso">Escolha uma nota para enviar.</span>
+            </div>
+          </form>
+          <div class="obrigado" id="obrigado" aria-live="polite">
+            <span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h3 id="obTit">Obrigado pela sua opinião.</h3>
+            <p id="obTxt">Recebemos a sua resposta.</p>
+            <div class="acoes"><button class="pill" type="button" id="irGoogle">Avaliar no Google</button></div>
+          </div>
+        </div>
+        <figure class="lado-foto rv" style="--d:.15s">
+          <img src="media/equipa.jpg" alt="Equipa da CreativeSete a gravar um evento" loading="lazy">
+          <figcaption>A sua resposta vai direta para o Lucas.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 02 · Google -->
+    <div class="painel" role="tabpanel" id="p-google" aria-labelledby="t-google" hidden>
+      <div class="cartao">
+        <div>
+          <p class="perg">Deixe a sua avaliação no Google.</p>
+          <ol class="passos">
+            <li><b>1</b>Escreva o texto aqui, ou use as sugestões.</li>
+            <li><b>2</b>Carregue no botão. O texto fica copiado e o Google abre.</li>
+            <li><b>3</b>Escolha as estrelas, cole o texto e publique.</li>
+          </ol>
+          <div class="campo">
+            <label for="gTxt">A sua avaliação</label>
+            <textarea id="gTxt" maxlength="4000" placeholder="Como foi trabalhar com a CreativeSete?"></textarea>
+            <div class="chips" id="chips" aria-label="Sugestões para começar">
+              <button type="button">Entrega rápida</button>
+              <button type="button">Qualidade da imagem</button>
+              <button type="button">Equipa atenciosa e profissional</button>
+              <button type="button">Cumpriram os prazos</button>
+              <button type="button">Ajudaram-nos a preparar tudo</button>
+              <button type="button">Recomendo</button>
+            </div>
+          </div>
+        </div>
+        <div class="g-cartao rv">
+          <div class="topo">
+            <span class="logo-g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></span>
+            <div><h3>CreativeSete no Google</h3><small>Produtora de vídeo · Lisboa</small></div>
+          </div>
+          <div class="estrelas" aria-hidden="true" style="margin-top:20px"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+          <p>As avaliações do Google publicam-se na janela do Google, com a sua conta. Abrimo-la por cima desta página.</p>
+          <button class="pill claro" type="button" id="abrirG">Copiar e abrir o Google</button>
+          <span class="copiado" id="copiado">Texto copiado. Agora é só colar no Google.</span>
+          <a class="alt" id="soAbrir" href="https://g.page/r/CfuNmQTzJowJEBM/review" target="_blank" rel="noopener">Abrir o Google sem copiar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="fecho" id="contacto">
+  <div class="wrap">
+    <p class="marcao">Creative<em>Sete</em></p>
+    <div class="copy"><span>contact@creativesete.com · +351 963 899 070</span><span>© 2026 CreativeSete</span></div>
+  </div>
+</footer>
+</main>
+<!--/email_off-->
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GOOGLE = 'https://g.page/r/CfuNmQTzJowJEBM/review';
+const q = new URLSearchParams(location.search);
+const cliente = (q.get('c') || '').trim();            // id da ficha no CRM, vem no link enviado ao cliente
+const primeiro = (q.get('n') || '').trim().slice(0, 40); // primeiro nome, para cumprimentar
+const codigo = location.pathname.split('/').filter(Boolean)[0] || '';
+
+/* cumprimento */
+if (primeiro) { $('#ola').textContent = primeiro + ', como foi'; $('#nome').value = q.get('nome') || primeiro; }
+
+/* títulos que sobem linha a linha */
+$$('.lin').forEach(h => { h.innerHTML = h.dataset.lin.split('|').map((t, i) => `<span class="l"><span style="--i:${i}">${t}</span></span>`).join(''); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
+$$('.rv,.lin').forEach(el => io.observe(el));
+
+/* menu */
+const nav = $('#nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > innerHeight * .5), { passive: true });
+
+/* parallax do topo */
+if (!calmo && matchMedia('(pointer:fine)').matches) {
+  const mv = $('#heroMv');
+  $('#topo').addEventListener('mousemove', e => { const r = e.currentTarget.getBoundingClientRect();
+    mv.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * -18 + 'px'); mv.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * -12 + 'px'); });
+}
+if (!calmo) { const bg = $('#heroBg'); addEventListener('scroll', () => { if (scrollY < innerHeight) bg.style.transform = `translate3d(0,${scrollY * .25}px,0)`; }, { passive: true }); }
+
+/* abas */
+const abas = [$('#t-nps'), $('#t-google')], paineis = [$('#p-nps'), $('#p-google')], marcador = $('#marcador');
+function poeMarcador(){ const a = abas.find(b => b.getAttribute('aria-selected') === 'true'); marcador.style.width = a.offsetWidth + 'px'; marcador.style.transform = `translateX(${a.offsetLeft - 6}px)`; }
+function abre(i, foco){
+  abas.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+  paineis.forEach((p, j) => { p.hidden = i !== j; if (i === j) { p.classList.remove('entra'); void p.offsetWidth; p.classList.add('entra'); p.querySelectorAll('.rv').forEach(r => r.classList.add('on')); } });
+  poeMarcador(); if (foco) abas[i].focus();
+  if (i === 1 && !$('#gTxt').value.trim() && $('#porque').value.trim()) $('#gTxt').value = $('#porque').value.trim();
+}
+abas.forEach((b, i) => { b.addEventListener('click', () => abre(i)); b.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); abre(i ? 0 : 1, true); } }); });
+addEventListener('resize', poeMarcador); document.fonts && document.fonts.ready.then(poeMarcador); poeMarcador();
+if (location.hash === '#google') abre(1);
+
+/* escala 0 a 10 */
+let nota = null;
+const escala = $('#escala');
+escala.innerHTML = Array.from({ length: 11 }, (_, n) => `<button type="button" role="radio" aria-checked="false" data-n="${n}">${n}</button>`).join('');
+escala.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  nota = +b.dataset.n; $$('#escala button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.classList.toggle('p', on && nota >= 9); x.setAttribute('aria-checked', String(on)); });
+  $('#enviar').disabled = false; $('#aviso').textContent = ''; });
+
+/* envio */
+async function regista(dados){
+  try { const r = await fetch('/api/nps', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codigo, cliente, ...dados }) }); return await r.json(); }
+  catch { return { ok: false }; }
+}
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault(); if (nota === null) return;
+  const bt = $('#enviar'); bt.disabled = true; bt.textContent = 'A enviar…';
+  const r = await regista({ tipo: 'nota', nota, comentario: $('#porque').value.trim(), nome: $('#nome').value.trim() });
+  if (!r.ok) {
+    bt.disabled = false; bt.textContent = 'Enviar a minha opinião';
+    $('#aviso').innerHTML = 'Não conseguimos enviar. Pode tentar de novo ou mandar-nos a resposta por <a style="text-decoration:underline" href="https://wa.me/351963899070?text=' + encodeURIComponent(`A minha nota para a CreativeSete: ${nota}/10. ${$('#porque').value.trim()}`) + '" target="_blank" rel="noopener">WhatsApp</a>.';
+    return;
+  }
+  $('#form').classList.add('sai');
+  $('#obTit').textContent = 'Obrigado, recebemos a sua nota.';
+  $('#obTxt').textContent = nota >= 7
+    ? 'Se tiver mais um minuto, uma avaliação no Google ajuda outras empresas a encontrar-nos.'
+    : 'O Lucas vai falar consigo nos próximos dias. Se quiser, também pode deixar uma avaliação no Google.';
+  $('#obrigado').classList.add('on');
+  if (!$('#gTxt').value.trim()) $('#gTxt').value = $('#porque').value.trim();
+});
+$('#irGoogle').addEventListener('click', () => { abre(1); $('#opiniao').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' }); });
+
+/* sugestões */
+$$('#chips button').forEach(b => b.addEventListener('click', () => {
+  const ta = $('#gTxt'), t = b.textContent.trim(); b.classList.add('on');
+  ta.value = ta.value.trim() ? ta.value.trim().replace(/[.!]?$/, '. ') + t + '.' : t + '.'; ta.focus();
+}));
+
+/* copiar e abrir o Google por cima da página */
+async function copia(t){
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok; }
+}
+$('#abrirG').addEventListener('click', async () => {
+  const t = $('#gTxt').value.trim();
+  const w = 520, h = 760, x = Math.max(0, screenX + (outerWidth - w) / 2), y = Math.max(0, screenY + (outerHeight - h) / 2);
+  const copiou = t ? copia(t) : null;  // a cópia arranca ainda dentro do clique (Safari exige)
+  const janela = window.open('', 'google-review', `width=${w},height=${h},left=${x},top=${y}`);
+  if (copiou) { const ok = await copiou; $('#copiado').textContent = ok ? 'Texto copiado. Agora é só colar no Google.' : 'Não deu para copiar: selecione o texto e copie à mão.'; $('#copiado').classList.add('on'); }
+  if (janela) { janela.location.href = GOOGLE; } else { location.href = GOOGLE; }
+  regista({ tipo: 'google', comentario: t, nome: $('#nome').value.trim() });
+});
+$('#soAbrir').addEventListener('click', () => regista({ tipo: 'google', comentario: '', nome: $('#nome').value.trim() }));
+</script>
+</body>
+</html>
